@@ -1,6 +1,6 @@
 # MHGU Convergence — notas del fork
 
-Fork de [MHGURecomp](https://github.com/morerokk/MHGURecomp) para MHGU Convergence (ADR-024 en el vault).
+Fork de [MHGURecomp](https://github.com/morerokk/MHGURecomp) para MHGU Convergence (ADR-024 y ADR-025 en el vault). **Exclusivo de PC**: todo el contenido se implementa directamente aquí (`runtime/`, `runtime/hle/`, `runtime/nvn/`, datos `romfs`), sin capa compartida con Forge ni soporte para emulador/Switch.
 
 ## Rol de este repo
 
