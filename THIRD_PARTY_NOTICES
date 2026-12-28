@@ -486,3 +486,60 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+================================================================================
+Recomp QoL (Blsilvery)
+================================================================================
+
+MHGU Convergence ports several quality-of-life features from the Recomp QoL
+mod for MHGU Recomp (https://gamebanana.com/mods/763883,
+github.com/Blsilvery/MHGU-Recomp-QoL), by Blsilvery. The port is reimplemented
+as native code in runtime/hle/ (no Forge plugin, no code copied from the mod).
+MIT License.
+
+Copyright (c) 2026 Blsilvery
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+Purple-lib (PurplefinNeptuna)
+================================================================================
+
+MHGU Convergence's in-game Mod Options menu (Options -> Mod Options in the
+game's own UI) replicates the behaviour of Purple-lib
+(https://gamebanana.com/mods/740376, github.com/PurplefinNeptuna/mhgu-purple-lib),
+by PurplefinNeptuna. No code from Purple-lib is copied into this fork
+(Purple-lib is GPLv3); only its documented behaviour and addresses are reused
+in native C. The API/docs are MIT; the library itself remains GPLv3 and is not
+included here.
+
+================================================================================
+MHGU Field QoL (Vuze / mhvuze)
+================================================================================
+
+Part of the gathering code in MHGU Convergence is based on Vuze's
+MHGU Field QoL v0.7.0 (github.com/mhvuze/mhgu-field-qol). See that repository
+for its own license and attribution.
+
+================================================================================
+lick-mee (build scripts)
+================================================================================
+
+Build helpers (nro.ld, elf2nro.py, make_arcs.py and related) for MHGU Convergence
+are based on lick-mee's build scripts for MHGU Recomp mods.
