@@ -86,7 +86,7 @@ static void boot(const char *root) {
     autojoin_init();  // (invited hubs joined by the game itself: runtime/hle/autojoin.c)
     rewardbox_init();  // (quest rewards: Send to the Item Box in one go: runtime/hle/rewardbox.c)
     hubak_init();  // (Autokick Cheaters as a row of the Create Hub window: runtime/hle/hubak.c)
-    { void qol_init(void); qol_init(); }  // (Options > Mod Options: runtime/hle/qol/)
+    // { void qol_init(void); qol_init(); }  // (Options > Mod Options: runtime/hle/qol/) — DESACTIVADO temporalmente: los hooks de QoL usan direcciones en conflicto con el juego (0x8786d0 = SIZER_QUEST = FN_MELODY_TOGGLE en prompts.c; 0x85e5bc = HELP_BAR = FN_HELP en hubak.c), lo que rompe el menú de opciones base. Ver [[Recomp QoL y menu integrado]] para corregir direcciones antes de reactivar.
     urgentcredit_init();  // (Urgent quests count for all who clear them: runtime/hle/urgentcredit.c)
     mashrate_init();  // (mashing out of a stun at high frame rates: runtime/hle/mashrate.c)
     hatestep_init();  // (monsters' attention scores and noticing meters at high frame rates: runtime/hle/hatestep.c)
