@@ -157,6 +157,8 @@
     .village_in_hub = 1,                                                                            \
     /* [Quest Rewards] */                                                                           \
     .quest_hold_send = 1,                                                                           \
+    /* [QoL] */                                                                                     \
+    .qol_always_combine = 0,                                                                        \
     /* [Discord] */                                                                                 \
     .discord = 1,                                                                                   \
     .discord_hunter = 1,                                                                            \
@@ -732,6 +734,12 @@ static const char DEFAULT_INI[] =
     "; Default: On\n"
     "HoldASend = On\n"
     "\n"
+    "[QoL]\n"
+    "; MHGU Convergence quality-of-life settings (also available in game: Options > Mod Options).\n"
+    "; Combine quest rewards without asking first.\n"
+    "; Default: Off\n"
+    "AlwaysCombine = Off\n"
+    "\n"
     "[Discord]\n"
     "; Show what you're doing in the game on your Discord profile (Discord must be running on this computer):\n"
     "; where you are, the quest's monsters and how many hunters are with you\n"
@@ -1132,6 +1140,7 @@ const ConfigSetting g_settings[] = {
     ON_OFF("Village Quests", "VillageQuestsInHub", village_in_hub, false),
     {"Village Quests", "HubHP", SET_FACTOR, F(hp.village), 0, HP_VILLAGE_MIN, HP_SCALE_MAX, NULL, NULL, false, ERR_VILLAGE},
     ON_OFF("Quest Rewards", "HoldASend", quest_hold_send, false),
+    ON_OFF("QoL", "AlwaysCombine", qol_always_combine, false),
     // (crossplay: runtime/net reads these from g_config, so a change takes effect at the next start)
     {"Multiplayer", "RyuServers", SET_TEXT, F(ldn_ryu_servers), sizeof g_config.ldn_ryu_servers, 0, 0, NULL, NULL, true, ERR_CROSSPLAY},
     {"Multiplayer", "RyuHost", SET_TEXT, F(ldn_ryu_host), sizeof g_config.ldn_ryu_host, 0, 0, NULL, NULL, true, ERR_CROSSPLAY},

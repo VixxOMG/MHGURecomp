@@ -1,0 +1,44 @@
+#include "qol.h"
+#include "qol_text.h"
+#include "config.h"
+#include "log.h"
+#include "rt.h"
+
+const QolSetting qol_settings[] = {
+    {
+        .ini_key = "AlwaysCombine",
+        .module = "QoL",
+        .offset = offsetof(Config, qol_always_combine),
+        .get_live = config_live_qol_always_combine,
+        .name_id = QOL_TXT_NAME,
+        .help_id = QOL_TXT_HELP,
+        .restart = false,
+    },
+};
+
+int qol_count(void) {
+    return (int)(sizeof(qol_settings) / sizeof(qol_settings[0]));
+}
+
+int qol_get(int idx) {
+    if (idx < 0 || idx >= qol_count()) return 0;
+    Config c = config_editable();
+    int *p = (int *)((char *)&c + qol_settings[idx].offset);
+    return *p ? 1 : 0;
+}
+
+int qol_set(int idx, int value) {
+    if (idx < 0 || idx >= qol_count()) return -1;
+    int want = value ? 1 : 0;
+    if (qol_get(idx) == want) return 0;
+    Config c = config_editable();
+    int *p = (int *)((char *)&c + qol_settings[idx].offset);
+    *p = want;
+    char error[256];
+    if (config_save(&c, error, sizeof error)) {
+        LOG("[qol] %s = %s\n", qol_settings[idx].ini_key, want ? "On" : "Off");
+        return 0;
+    }
+    LOG("[qol] no se pudo guardar %s: %s\n", qol_settings[idx].ini_key, error);
+    return -1;
+}

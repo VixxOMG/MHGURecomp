@@ -1,0 +1,119 @@
+#include "qol_text.h"
+#include <string.h>
+
+// Textos del menú Mod Options en los 8 idiomas del juego.
+// Traducciones propias del proyecto MHGU Convergence (no se copia nada de Purple-lib,
+// que es GPLv3). Cada fila es un idioma: EN FR ES DE IT CHT CHS KOR.
+static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
+    { // QOL_EN
+        "Mod Options",
+        "MHGU Convergence",
+        "MHGU Convergence quality-of-life options.",
+        "Always Combine",
+        "Combine quest rewards without asking first.",
+        "Off",
+        "On",
+    },
+    { // QOL_FR
+        "Options des Mods",
+        "MHGU Convergence",
+        "Options de qualité de vie de MHGU Convergence.",
+        "Toujours combiner",
+        "Combiner les récompêtes de quête sans demander.",
+        "Désactivé",
+        "Activé",
+    },
+    { // QOL_ES
+        "Opciones de Mod",
+        "MHGU Convergence",
+        "Opciones de calidad de vida de MHGU Convergence.",
+        "Combinar siempre",
+        "Combina las recompensas de misión sin preguntar primero.",
+        "Apagado",
+        "Encendido",
+    },
+    { // QOL_DE
+        "Mod-Optionen",
+        "MHGU Convergence",
+        "MHGU Convergence Lebensqualitäts-Optionen.",
+        "Immer kombinieren",
+        "Quest-Belohnungen automatisch kombinieren.",
+        "Aus",
+        "An",
+    },
+    { // QOL_IT
+        "Opzioni Mod",
+        "MHGU Convergence",
+        "Opzioni qualità della vita di MHGU Convergence.",
+        "Combina sempre",
+        "Combina le ricompense delle missioni senza chiedere.",
+        "Spento",
+        "Accesso",
+    },
+    { // QOL_CHT
+        "模組選項",
+        "MHGU Convergence",
+        "MHGU Convergence 生活品質選項。",
+        "總是合併",
+        "任務獎勵不詢問直接合併。",
+        "關",
+        "開",
+    },
+    { // QOL_CHS
+        "模块选项",
+        "MHGU Convergence",
+        "MHGU Convergence 生活品质选项。",
+        "总是合并",
+        "任务奖励不询问直接合并。",
+        "关",
+        "开",
+    },
+    { // QOL_KOR
+        "모드 옵션",
+        "MHGU Convergence",
+        "MHGU Convergence 삶의 질 옵션입니다.",
+        "항상 결합",
+        "퀘스트 보상을 묻지 않고 결합합니다.",
+        "끔",
+        "켬",
+    },
+};
+
+int qol_language(void) {
+    uint32_t gc = LD32(0x1a8ca48u);
+    uint8_t b = gc ? LD8(gc + 0xa5u) : 0u;
+    switch (b) {
+        case 1: return QOL_EN;
+        case 2: return QOL_FR;
+        case 3: return QOL_ES;
+        case 4: return QOL_DE;
+        case 5: return QOL_IT;
+        case 7: return QOL_CHT;
+        case 8: return QOL_CHS;
+        case 6: return QOL_KOR;
+        default: break;
+    }
+    // Coreano: detectar Hangul en la tabla de objetos (offset main 0x18583ac ->
+    // runtime 0x38583ac, string 2). Si no se puede, inglés.
+    {
+        uint32_t tbl = LD32(0x38583acu);
+        if (tbl) {
+            uint8_t first = LD8(tbl + 2);
+            if (first >= 0xeau && first <= 0xedu) return QOL_KOR;
+        }
+    }
+    return QOL_EN;
+}
+
+const char *qol_text(int col, int lang) {
+    if (lang < 0 || lang >= QOL_LANGS) lang = QOL_EN;
+    if (col < 0 || col >= QOL_TXT_COUNT) col = QOL_TXT_TITLE;
+    return g_text[lang][col];
+}
+
+void qol_put_str(uint32_t at, const char *s) {
+    size_t n = strlen(s);
+    if (n > 255) n = 255;
+    memcpy(G2H(at), s, n);
+    ST8(at + (uint32_t)n, 0);
+}
