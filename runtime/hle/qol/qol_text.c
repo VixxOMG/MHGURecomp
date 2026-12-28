@@ -7,7 +7,6 @@
 static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
     { // QOL_EN
         "Mod Options",
-        "MHGU Convergence",
         "MHGU Convergence quality-of-life options.",
         "Always Combine",
         "Combine quest rewards without asking first.",
@@ -16,16 +15,14 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
     },
     { // QOL_FR
         "Options des Mods",
-        "MHGU Convergence",
         "Options de qualité de vie de MHGU Convergence.",
         "Toujours combiner",
-        "Combiner les récompêtes de quête sans demander.",
+        "Combiner les récompenses de quête sans demander.",
         "Désactivé",
         "Activé",
     },
     { // QOL_ES
         "Opciones de Mod",
-        "MHGU Convergence",
         "Opciones de calidad de vida de MHGU Convergence.",
         "Combinar siempre",
         "Combina las recompensas de misión sin preguntar primero.",
@@ -34,7 +31,6 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
     },
     { // QOL_DE
         "Mod-Optionen",
-        "MHGU Convergence",
         "MHGU Convergence Lebensqualitäts-Optionen.",
         "Immer kombinieren",
         "Quest-Belohnungen automatisch kombinieren.",
@@ -43,16 +39,14 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
     },
     { // QOL_IT
         "Opzioni Mod",
-        "MHGU Convergence",
         "Opzioni qualità della vita di MHGU Convergence.",
         "Combina sempre",
         "Combina le ricompense delle missioni senza chiedere.",
         "Spento",
-        "Accesso",
+        "Acceso",
     },
     { // QOL_CHT
         "模組選項",
-        "MHGU Convergence",
         "MHGU Convergence 生活品質選項。",
         "總是合併",
         "任務獎勵不詢問直接合併。",
@@ -61,7 +55,6 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
     },
     { // QOL_CHS
         "模块选项",
-        "MHGU Convergence",
         "MHGU Convergence 生活品质选项。",
         "总是合并",
         "任务奖励不询问直接合并。",
@@ -70,7 +63,6 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
     },
     { // QOL_KOR
         "모드 옵션",
-        "MHGU Convergence",
         "MHGU Convergence 삶의 질 옵션입니다.",
         "항상 결합",
         "퀘스트 보상을 묻지 않고 결합합니다.",
