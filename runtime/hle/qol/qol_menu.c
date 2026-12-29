@@ -57,6 +57,8 @@
 #define MENU_LEVEL_CATS    1  // lista de categorías
 #define MENU_LEVEL_SETTING 2  // ajustes de una categoría
 
+#define QOL_MAX_ROWS 32       // buffers de nombre independientes por fila visible
+
 static int g_in_set = 0;          // vtable de QoL instalada en el objeto 31
 static int g_menu_level = MENU_LEVEL_PARENT;
 static int g_current_cat = 0;     // categoría activa cuando g_menu_level == MENU_LEVEL_SETTING
@@ -64,14 +66,13 @@ static uint32_t g_menu_parent = 0;// puntero al menú padre (Opciones del juego)
 static uint32_t g_vtable_guest;   // dirección guest de la copia de vtable
 static uint32_t *g_vtable_copy;   // puntero host a la copia (G2H de g_vtable_guest)
 static uint32_t g_text_title;     // buffer guest "Mod Options"
-static uint32_t g_text_name;      // buffer guest nombre de la fila (categoría o ajuste)
-static uint32_t g_text_help;      // buffer guest ayuda de la fila
+static uint32_t g_text_names[QOL_MAX_ROWS]; // buffers guest independientes por fila
+static uint32_t g_text_help;      // buffer guest ayuda de la fila seleccionada
 static uint32_t g_text_help_mod;  // buffer guest ayuda de Mod Options (lista)
 static uint32_t g_text_off;       // buffer guest "Off"
 static uint32_t g_text_on;        // buffer guest "On"
 static uint32_t g_text_mod;       // buffer guest "Mod Options" para la fila de la lista
 static uint32_t g_text_game_opt;  // buffer guest "Game Options" / "Opciones" para fila 0
-static int g_help_row = 0;        // fila de la categoría/ajuste cuya ayuda se muestra en redraw
 
 static void qol_restore_vtable(uint32_t menu);  // forward: usada por qol_w_frame
 
@@ -121,12 +122,19 @@ static void qol_w_describe(Cpu *c) {
     uint32_t row = c->r[3];
     if (!record) { RET(0u); return; }
 
+    // f_7e635c reutiliza el mismo buffer record en cada iteración del bucle:
+    // limpiarlo y usar kind > 8 evita que filas vacías (row >= count) hereden
+    // la fila anterior o muestren "Sí"/"No" (kind == 0).
+    memset(G2H(record), 0, 0x50u);
+    ST32(record + 0x04u, 0xffu);
+    if (row >= QOL_MAX_ROWS) { RET(0u); return; }
+
+    uint32_t name_buf = g_text_names[row];
     if (g_menu_level == MENU_LEVEL_CATS) {
         if (row >= (uint32_t)qol_category_count()) { RET(0u); return; }
         const QolCategory *cat = &qol_categories[row];
-        put_menu_str(g_text_name, cat->name_id);
-        g_help_row = (int)row;
-        ST32(record + 0x00u, g_text_name);
+        put_menu_str(name_buf, cat->name_id);
+        ST32(record + 0x00u, name_buf);
         ST32(record + 0x04u, 8u);     // kind = labels
         ST8(record + 0x08u, 0u);      // wrap
         ST16(record + 0x0au, 0u);     // min
@@ -138,10 +146,10 @@ static void qol_w_describe(Cpu *c) {
     } else if (g_menu_level == MENU_LEVEL_SETTING) {
         if (row >= (uint32_t)qol_categories[g_current_cat].setting_count) { RET(0u); return; }
         int idx = qol_setting_index_of_category(g_current_cat, (int)row);
+        if (idx < 0 || idx >= qol_count()) { RET(0u); return; }
         const QolSetting *s = &qol_settings[idx];
-        put_menu_str(g_text_name, s->name_id);
-        g_help_row = (int)row;
-        ST32(record + 0x00u, g_text_name);
+        put_menu_str(name_buf, s->name_id);
+        ST32(record + 0x00u, name_buf);
         ST32(record + 0x04u, 8u);     // kind = labels
         ST8(record + 0x08u, 0u);      // wrap
         ST16(record + 0x0au, 0u);     // min
@@ -150,19 +158,6 @@ static void qol_w_describe(Cpu *c) {
         ST32(record + 0x10u, g_text_off);
         ST32(record + 0x14u, g_text_on);
         for (int i = 2; i < 16; i++) ST32(record + 0x10u + 4u * (uint32_t)i, 0u);
-    } else {
-        RET(0u);
-        return;
-    }
-
-    // ayuda de la fila actual en el buffer de ayuda
-    if (g_menu_level == MENU_LEVEL_CATS) {
-        const char *help_text = qol_text(qol_categories[g_help_row].help_id, qol_language());
-        qol_put_str(g_text_help, help_text);
-    } else if (g_menu_level == MENU_LEVEL_SETTING) {
-        int idx = qol_setting_index_of_category(g_current_cat, g_help_row);
-        const char *help_text = qol_text(qol_settings[idx].help_id, qol_language());
-        qol_put_str(g_text_help, help_text);
     }
     RET(0u);
 }
@@ -212,19 +207,24 @@ static void qol_w_state(Cpu *c) {
 }
 
 static void qol_w_redraw(Cpu *c) {
-    // r0=this; base redraw + barra de ayuda con la ayuda de la fila
+    // r0=this; base redraw + barra de ayuda con la ayuda de la fila bajo el cursor
     uint32_t this = c->r[0];
     call4_local(c, BASE_REDRAW, this, 0, 0, 0);
+    uint32_t cursor_row = LD8(this + 0x59u);  // cursor sub-object en +0x4c, fila en +0xd
     uint32_t text_guest;
     if (g_in_set && qol_count() > 0) {
-        const char *help_text;
+        const char *help_text = qol_text(QOL_TXT_HELP_MOD, qol_language());
         if (g_menu_level == MENU_LEVEL_CATS) {
-            help_text = qol_text(qol_categories[g_help_row].help_id, qol_language());
+            if (cursor_row < (uint32_t)qol_category_count())
+                help_text = qol_text(qol_categories[cursor_row].help_id, qol_language());
         } else if (g_menu_level == MENU_LEVEL_SETTING) {
-            int idx = qol_setting_index_of_category(g_current_cat, g_help_row);
-            help_text = qol_text(qol_settings[idx].help_id, qol_language());
-        } else {
-            help_text = qol_text(QOL_TXT_HELP_MOD, qol_language());
+            if (cursor_row < (uint32_t)qol_categories[g_current_cat].setting_count) {
+                int idx = qol_setting_index_of_category(g_current_cat, (int)cursor_row);
+                if (idx >= 0 && idx < qol_count())
+                    help_text = qol_text(qol_settings[idx].help_id, qol_language());
+            } else {
+                help_text = "";
+            }
         }
         qol_put_str(g_text_help, help_text);
         text_guest = g_text_help;
@@ -269,7 +269,6 @@ static void qol_w_frame(Cpu *c) {
 static void qol_refresh_texts(void) {
     put_menu_str(g_text_title, QOL_TXT_TITLE);
     put_menu_str(g_text_mod, QOL_TXT_TITLE);
-    put_menu_str(g_text_name, QOL_TXT_NAME);
     put_menu_str(g_text_help, QOL_TXT_HELP);
     put_menu_str(g_text_help_mod, QOL_TXT_HELP_MOD);
     put_menu_str(g_text_off, QOL_TXT_OFF);
@@ -391,16 +390,19 @@ static void qol_runner(Cpu *c) {
         return;
     }
 
-    if (!g_in_set && row == 1u) {
-        // El usuario seleccionó la fila "Mod Options": instalar la vtable de QoL
-        // sobre el objeto 31 para que el juego muestre nuestras categorías.
-        qol_install_vtable(menu);
-        g_in_set = 1;
-        g_menu_level = MENU_LEVEL_CATS;  // empezamos viendo la lista de categorías
-    } else if (g_in_set && row != 1u) {
-        // El usuario salió de Mod Options (cursor ya no está en la fila 1):
-        // restaurar la vtable original y mover el cursor a fila 0 para que el
-        // menú padre no vuelva a instalar la vtable de QoL automáticamente.
+    uint32_t arr = LD32(menu + MENU_OBJECTS);
+    uint32_t obj31 = arr ? LD32(arr + 31u * 4u) : 0u;
+    int vtable_is_ours = obj31 && LD32(obj31 + 0u) == g_vtable_guest + 8u;
+
+    if (row == 1u) {
+        // Verificar la vtable real de obj31 (no solo g_in_set): al cambiar de
+        // escena/misión el juego recrea obj31 con VTABLE_FORGAME.
+        if (!vtable_is_ours) {
+            qol_install_vtable(menu);
+            g_in_set = 1;
+            g_menu_level = MENU_LEVEL_CATS;
+        }
+    } else if (g_in_set || vtable_is_ours) {
         qol_restore_vtable(menu);
     }
 
@@ -426,7 +428,8 @@ static void qol_close(Cpu *c) {
 
 void qol_init(void) {
     g_text_title = hle_alloc(256);
-    g_text_name = hle_alloc(256);
+    for (int i = 0; i < QOL_MAX_ROWS; i++)
+        g_text_names[i] = hle_alloc(256);
     g_text_help = hle_alloc(256);
     g_text_help_mod = hle_alloc(256);
     g_text_off = hle_alloc(32);
@@ -439,7 +442,6 @@ void qol_init(void) {
     put_menu_str(g_text_title, QOL_TXT_TITLE);
     put_menu_str(g_text_mod, QOL_TXT_TITLE);
     qol_put_str(g_text_game_opt, "Opciones");
-    put_menu_str(g_text_name, QOL_TXT_NAME);
     put_menu_str(g_text_help, QOL_TXT_HELP);
     put_menu_str(g_text_help_mod, QOL_TXT_HELP_MOD);
     put_menu_str(g_text_off, QOL_TXT_OFF);
