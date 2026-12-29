@@ -12,14 +12,28 @@ typedef struct {
     int name_id;              // id de texto del nombre (qol_text)
     int help_id;              // id de texto de la ayuda (qol_text)
     bool restart;             // si requiere reiniciar el juego
+    int category_id;          // índice en qol_categories[] a la que pertenece (-1 = sin categoría)
 } QolSetting;
 
-extern const QolSetting qol_settings[];
+// descriptor de una categoría de ajustes del menú Mod Options
+typedef struct {
+    const char *id;           // identificador interno (para textos/filtros)
+    int name_id;              // id de texto del nombre de la categoría
+    int help_id;              // id de texto de la ayuda de la categoría
+    int first_setting;        // índice inicial en qol_settings[]
+    int setting_count;        // número de ajustes de esta categoría
+} QolCategory;
 
-int qol_count(void);          // número de ajustes registrados
-int qol_get(int idx);         // valor actual (0/1) del ajuste idx
-int qol_set(int idx, int value); // guarda el ajuste idx y publica el live
-void qol_init(void);          // instala los hooks del menú Mod Options
-void no_hot_cool_drinks_init(void);  // ignora calor/frío ambiental del cazador local
+extern const QolSetting qol_settings[];
+extern const QolCategory qol_categories[];
+
+int qol_count(void);                  // número total de ajustes
+int qol_category_count(void);         // número de categorías
+int qol_get(int idx);                 // valor actual (0/1) del ajuste idx (índice plano)
+int qol_set(int idx, int value);      // guarda el ajuste idx y publica el live
+// acceso por categoría
+int qol_setting_index_of_category(int cat, int local_idx); // índice plano del ajuste local_idx dentro de la categoría cat
+void qol_init(void);                  // instala los hooks del menú Mod Options
+void no_hot_cool_drinks_init(void);   // ignora calor/frío ambiental del cazador local
 
 #endif

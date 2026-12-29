@@ -2,6 +2,17 @@
 // Réplica en C nativo (no se copia código de Purple-lib, GPLv3) de la mecánica:
 // filas en la lista de Options, objeto 31 con copia de la vtable de ForGame,
 // ayuda por fila y set de un solo ajuste (AlwaysCombine) en Fase 0.
+//
+// Navegación con categorías (dos niveles):
+//   nivel 0 = padre ("Opciones del juego")
+//   nivel 1 = lista de categorías (dentro de Mod Options)
+//   nivel 2 = ajustes de la categoría activa (g_current_cat)
+//
+// g_in_set: estamos dentro de Mod Options (vtable de QoL instalada en el
+// objeto 31). Es la única variable de estado global del menú. Cualquier cambio
+// en esta lógica debe respetar el contrato:
+//   - row == 1  → estamos en "Mod Options" → vtable de QoL debe estar instalada
+//   - row != 1  → estamos en "Opciones del juego" → vtable original debe estar restaurada
 #include "qol.h"
 #include "qol_text.h"
 #include "config.h"
@@ -41,26 +52,28 @@
 #define OPTIONS_INDEX_LOBBY 14
 #define OPTIONS_INDEX_QUEST 10
 
-// fila del único ajuste en Fase 0
-// #define ROW_ALWAYS_COMBINE 0  // eliminado: ahora se itera sobre qol_settings[]
+// Niveles de navegación dentro de Mod Options
+#define MENU_LEVEL_PARENT  0  // Opciones del juego (fuera de Mod Options)
+#define MENU_LEVEL_CATS    1  // lista de categorías
+#define MENU_LEVEL_SETTING 2  // ajustes de una categoría
 
-// g_in_set: estamos dentro del submenú "Mod Options" (vtable de QoL instalada en
-// el objeto 31). Es la única variable de estado global del menú. Cualquier cambio
-// en esta lógica debe respetar el contrato:
-//   - row == 1  → estamos en "Mod Options" → vtable de QoL debe estar instalada
-//   - row != 1  → estamos en "Opciones del juego" → vtable original debe estar restaurada
-static int g_in_set = 0;
+static int g_in_set = 0;          // vtable de QoL instalada en el objeto 31
+static int g_menu_level = MENU_LEVEL_PARENT;
+static int g_current_cat = 0;     // categoría activa cuando g_menu_level == MENU_LEVEL_SETTING
+static uint32_t g_menu_parent = 0;// puntero al menú padre (Opciones del juego) para restaurar al salir
 static uint32_t g_vtable_guest;   // dirección guest de la copia de vtable
 static uint32_t *g_vtable_copy;   // puntero host a la copia (G2H de g_vtable_guest)
 static uint32_t g_text_title;     // buffer guest "Mod Options"
-static uint32_t g_text_name;      // buffer guest nombre del ajuste
-static uint32_t g_text_help;      // buffer guest ayuda del ajuste
+static uint32_t g_text_name;      // buffer guest nombre de la fila (categoría o ajuste)
+static uint32_t g_text_help;      // buffer guest ayuda de la fila
 static uint32_t g_text_help_mod;  // buffer guest ayuda de Mod Options (lista)
 static uint32_t g_text_off;       // buffer guest "Off"
 static uint32_t g_text_on;        // buffer guest "On"
 static uint32_t g_text_mod;       // buffer guest "Mod Options" para la fila de la lista
 static uint32_t g_text_game_opt;  // buffer guest "Game Options" / "Opciones" para fila 0
-static int g_help_row = 0;        // fila del ajuste cuya ayuda se muestra en redraw
+static int g_help_row = 0;        // fila de la categoría/ajuste cuya ayuda se muestra en redraw
+
+static void qol_restore_vtable(uint32_t menu);  // forward: usada por qol_w_frame
 
 static uint32_t call4_local(Cpu *c, uint32_t fn, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
     uint32_t saved[16];
@@ -90,7 +103,12 @@ static void qol_w_update(Cpu *c) {
 }
 
 static void qol_w_count(Cpu *c) {
-    RET((uint32_t)qol_count());
+    if (g_menu_level == MENU_LEVEL_CATS) {
+        RET((uint32_t)qol_category_count());
+    } else if (g_menu_level == MENU_LEVEL_SETTING) {
+        RET((uint32_t)qol_categories[g_current_cat].setting_count);
+    }
+    RET(0u);
 }
 
 static void qol_w_title(Cpu *c) {
@@ -102,34 +120,89 @@ static void qol_w_describe(Cpu *c) {
     uint32_t record = c->r[1];
     uint32_t row = c->r[3];
     if (!record) { RET(0u); return; }
-    if (row >= (uint32_t)qol_count()) { RET(0u); return; }
-    const QolSetting *s = &qol_settings[row];
-    (void)c->r[0]; (void)c->r[2];
-    put_menu_str(g_text_name, s->name_id);
-    g_help_row = (int)row;  // recordar qué fila se está describiendo (para ayuda en redraw)
-    ST32(record + 0x00u, g_text_name);
-    ST32(record + 0x04u, 8u);     // kind = labels
-    ST8(record + 0x08u, 0u);      // wrap
-    ST16(record + 0x0au, 0u);     // min
-    ST16(record + 0x0cu, 1u);     // max
-    ST8(record + 0x0eu, 2u);      // label_count
-    ST32(record + 0x10u, g_text_off);
-    ST32(record + 0x14u, g_text_on);
-    for (int i = 2; i < 16; i++) ST32(record + 0x10u + 4u * (uint32_t)i, 0u);
+
+    if (g_menu_level == MENU_LEVEL_CATS) {
+        if (row >= (uint32_t)qol_category_count()) { RET(0u); return; }
+        const QolCategory *cat = &qol_categories[row];
+        put_menu_str(g_text_name, cat->name_id);
+        g_help_row = (int)row;
+        ST32(record + 0x00u, g_text_name);
+        ST32(record + 0x04u, 8u);     // kind = labels
+        ST8(record + 0x08u, 0u);      // wrap
+        ST16(record + 0x0au, 0u);     // min
+        ST16(record + 0x0cu, 1u);     // max
+        ST8(record + 0x0eu, 2u);      // label_count
+        ST32(record + 0x10u, g_text_off);
+        ST32(record + 0x14u, g_text_on);
+        for (int i = 2; i < 16; i++) ST32(record + 0x10u + 4u * (uint32_t)i, 0u);
+    } else if (g_menu_level == MENU_LEVEL_SETTING) {
+        if (row >= (uint32_t)qol_categories[g_current_cat].setting_count) { RET(0u); return; }
+        int idx = qol_setting_index_of_category(g_current_cat, (int)row);
+        const QolSetting *s = &qol_settings[idx];
+        put_menu_str(g_text_name, s->name_id);
+        g_help_row = (int)row;
+        ST32(record + 0x00u, g_text_name);
+        ST32(record + 0x04u, 8u);     // kind = labels
+        ST8(record + 0x08u, 0u);      // wrap
+        ST16(record + 0x0au, 0u);     // min
+        ST16(record + 0x0cu, 1u);     // max
+        ST8(record + 0x0eu, 2u);      // label_count
+        ST32(record + 0x10u, g_text_off);
+        ST32(record + 0x14u, g_text_on);
+        for (int i = 2; i < 16; i++) ST32(record + 0x10u + 4u * (uint32_t)i, 0u);
+    } else {
+        RET(0u);
+        return;
+    }
+
+    // ayuda de la fila actual en el buffer de ayuda
+    if (g_menu_level == MENU_LEVEL_CATS) {
+        const char *help_text = qol_text(qol_categories[g_help_row].help_id, qol_language());
+        qol_put_str(g_text_help, help_text);
+    } else if (g_menu_level == MENU_LEVEL_SETTING) {
+        int idx = qol_setting_index_of_category(g_current_cat, g_help_row);
+        const char *help_text = qol_text(qol_settings[idx].help_id, qol_language());
+        qol_put_str(g_text_help, help_text);
+    }
     RET(0u);
 }
 
 static void qol_w_get(Cpu *c) {
     uint32_t row = c->r[2];
-    if (row >= (uint32_t)qol_count()) { RET(0u); return; }
-    RET((uint32_t)qol_get((int)row));
+    if (g_menu_level == MENU_LEVEL_CATS) {
+        // Las categorías no son toggleables: devuelven 0 (el juego las trata
+        // como filas seleccionables para entrar en el submenú).
+        RET(0u);
+        return;
+    }
+    if (g_menu_level == MENU_LEVEL_SETTING) {
+        if (row >= (uint32_t)qol_categories[g_current_cat].setting_count) { RET(0u); return; }
+        int idx = qol_setting_index_of_category(g_current_cat, (int)row);
+        RET((uint32_t)qol_get(idx));
+        return;
+    }
+    RET(0u);
 }
 
 static void qol_w_set(Cpu *c) {
     // r0=this, r1=page, r2=row, r3=record, sp[0]=value (ARM AAPCS)
     uint32_t row = c->r[2];
-    if (row >= (uint32_t)qol_count()) { RET(0u); return; }
-    qol_set((int)row, (int)LD32(c->r[13]));
+    if (g_menu_level == MENU_LEVEL_CATS) {
+        // Seleccionar una categoría: entrar en sus ajustes (nivel 2).
+        if (row < (uint32_t)qol_category_count()) {
+            g_current_cat = (int)row;
+            g_menu_level = MENU_LEVEL_SETTING;
+        }
+        RET(0u);
+        return;
+    }
+    if (g_menu_level == MENU_LEVEL_SETTING) {
+        if (row >= (uint32_t)qol_categories[g_current_cat].setting_count) { RET(0u); return; }
+        int idx = qol_setting_index_of_category(g_current_cat, (int)row);
+        qol_set(idx, (int)LD32(c->r[13]));
+        RET(0u);
+        return;
+    }
     RET(0u);
 }
 
@@ -144,8 +217,15 @@ static void qol_w_redraw(Cpu *c) {
     call4_local(c, BASE_REDRAW, this, 0, 0, 0);
     uint32_t text_guest;
     if (g_in_set && qol_count() > 0) {
-        const QolSetting *s = &qol_settings[g_help_row];
-        const char *help_text = qol_text(s->help_id, qol_language());
+        const char *help_text;
+        if (g_menu_level == MENU_LEVEL_CATS) {
+            help_text = qol_text(qol_categories[g_help_row].help_id, qol_language());
+        } else if (g_menu_level == MENU_LEVEL_SETTING) {
+            int idx = qol_setting_index_of_category(g_current_cat, g_help_row);
+            help_text = qol_text(qol_settings[idx].help_id, qol_language());
+        } else {
+            help_text = qol_text(QOL_TXT_HELP_MOD, qol_language());
+        }
         qol_put_str(g_text_help, help_text);
         text_guest = g_text_help;
     } else {
@@ -164,12 +244,22 @@ static void qol_w_redraw(Cpu *c) {
 }
 
 static void qol_w_frame(Cpu *c) {
-    // r0=this; al cerrar el set con Atrás, dejar que la ventana se cierre a la primera
+    // r0=this; al cerrar la ventana con Atrás, subir de nivel o salir del todo.
     uint32_t this = c->r[0];
     uint32_t state = LD32(this + 0x74u);
     uint32_t running = LD32(this + 0x80u);
-    if (state == 8u && running == 2u && g_in_set) {
-        g_in_set = 0;
+    if (state == 8u && running == 2u) {
+        if (g_menu_level == MENU_LEVEL_SETTING) {
+            // Cerramos la ventana de ajustes de una categoría: volvemos a la lista de categorías.
+            g_menu_level = MENU_LEVEL_CATS;
+        } else if (g_menu_level == MENU_LEVEL_CATS) {
+            // Cerramos la lista de categorías: salimos de Mod Options del todo.
+            if (g_menu_parent) {
+                qol_restore_vtable(g_menu_parent);
+            }
+            g_in_set = 0;
+            g_menu_level = MENU_LEVEL_PARENT;
+        }
     }
     RET(0u);
 }
@@ -190,6 +280,7 @@ static void qol_install_vtable(uint32_t menu) {
     uint32_t arr = LD32(menu + MENU_OBJECTS);
     uint32_t obj31 = arr ? LD32(arr + 31u * 4u) : 0u;
     if (!obj31) return;
+    g_menu_parent = menu;  // recordar el padre para poder restaurar al salir
     qol_refresh_texts();
     for (int i = 0; i < 43; i++)
         g_vtable_copy[i] = LD32(VTABLE_COPY_BASE + 4u * (uint32_t)i);
@@ -214,6 +305,8 @@ static void qol_restore_vtable(uint32_t menu) {
     // reinstale la vtable de Mod Options al volver al menú padre
     ST8(menu + MENU_ROW, 0u);
     g_in_set = 0;
+    g_menu_level = MENU_LEVEL_PARENT;
+    g_menu_parent = 0;
 }
 
 // ---- hooks de la lista de Options (sizer / fill / help / runner / close) ----
@@ -300,9 +393,10 @@ static void qol_runner(Cpu *c) {
 
     if (!g_in_set && row == 1u) {
         // El usuario seleccionó la fila "Mod Options": instalar la vtable de QoL
-        // sobre el objeto 31 para que el juego muestre nuestros ajustes.
+        // sobre el objeto 31 para que el juego muestre nuestras categorías.
         qol_install_vtable(menu);
         g_in_set = 1;
+        g_menu_level = MENU_LEVEL_CATS;  // empezamos viendo la lista de categorías
     } else if (g_in_set && row != 1u) {
         // El usuario salió de Mod Options (cursor ya no está en la fila 1):
         // restaurar la vtable original y mover el cursor a fila 0 para que el
@@ -326,6 +420,7 @@ static void qol_close(Cpu *c) {
     if (g_in_set || vtable_is_ours) {
         qol_restore_vtable(menu);
         g_in_set = 0;
+        g_menu_level = MENU_LEVEL_PARENT;
     }
 }
 
@@ -358,5 +453,5 @@ void qol_init(void) {
     fnhook_set_outer(RUNNER, hle_register("qol:runner", qol_runner));
     fnhook_set_outer(CLOSE, hle_register("qol:close", qol_close));
     no_hot_cool_drinks_init();
-    LOG("[qol] menú Mod Options instalado\n");
+    LOG("[qol] menú Mod Options instalado (con soporte de categorías)\n");
 }

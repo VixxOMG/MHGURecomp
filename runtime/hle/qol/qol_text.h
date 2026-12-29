@@ -23,7 +23,9 @@
 #define QOL_TXT_HELP2 5      // ayuda del ajuste 2
 #define QOL_TXT_OFF 6        // "Off"
 #define QOL_TXT_ON 7         // "On"
-#define QOL_TXT_COUNT 8
+#define QOL_TXT_CAT_QOL 8    // nombre de la categoría "QoL"
+#define QOL_TXT_CAT_QOL_HELP 9 // ayuda de la categoría "QoL"
+#define QOL_TXT_COUNT 10
 
 int qol_language(void);                          // idioma del juego (0..QOL_LANGS-1)
 const char *qol_text(int col, int lang);         // texto de una columna en un idioma

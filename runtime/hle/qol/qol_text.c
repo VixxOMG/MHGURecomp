@@ -14,6 +14,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Ignore ambient heat/cold, drinks not required.",
         "Off",
         "On",
+        "Quality of Life",
+        "General quality-of-life tweaks.",
     },
     { // QOL_FR
         "Options des Mods",
@@ -24,6 +26,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Ignore la chaleur/froid ambiant, boissons non requises.",
         "Désactivé",
         "Activé",
+        "Qualité de vie",
+        "Ajustements généraux de qualité de vie.",
     },
     { // QOL_ES
         "Opciones de Mod",
@@ -34,6 +38,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Ignora el calor/frío ambiental, no se requieren bebidas.",
         "Apagado",
         "Encendido",
+        "Calidad de vida",
+        "Ajustes generales de calidad de vida.",
     },
     { // QOL_DE
         "Mod-Optionen",
@@ -44,6 +50,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Umgebende Hitze/Kälte ignorieren, Getränke nicht erforderlich.",
         "Aus",
         "An",
+        "Lebensqualität",
+        "Allgemeine Lebensqualitäts-Anpassungen.",
     },
     { // QOL_IT
         "Opzioni Mod",
@@ -54,6 +62,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Ignora caldo/freddo ambientale, bevande non necessarie.",
         "Spento",
         "Acceso",
+        "Qualità della vita",
+        "Modifiche generali di qualità della vita.",
     },
     { // QOL_CHT
         "模組選項",
@@ -64,6 +74,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "忽略環境冷熱，無需飲料。",
         "關",
         "開",
+        "生活品質",
+        "一般生活品質調整。",
     },
     { // QOL_CHS
         "模块选项",
@@ -74,6 +86,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "忽略环境冷热，无需饮料。",
         "关",
         "开",
+        "生活品质",
+        "一般生活品质调整。",
     },
     { // QOL_KOR
         "모드 옵션",
@@ -84,6 +98,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "주변 더위/추위 무시, 음료 필요 없음.",
         "끔",
         "켬",
+        "삶의 질",
+        "일반적인 삶의 질 조정.",
     },
 };
 

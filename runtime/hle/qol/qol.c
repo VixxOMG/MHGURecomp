@@ -13,6 +13,7 @@ const QolSetting qol_settings[] = {
         .name_id = QOL_TXT_NAME,
         .help_id = QOL_TXT_HELP,
         .restart = false,
+        .category_id = 0,  // QoL
     },
     {
         .ini_key = "NoHotCoolDrinks",
@@ -22,11 +23,26 @@ const QolSetting qol_settings[] = {
         .name_id = QOL_TXT_NAME2,
         .help_id = QOL_TXT_HELP2,
         .restart = false,
+        .category_id = 0,  // QoL
+    },
+};
+
+const QolCategory qol_categories[] = {
+    {
+        .id = "qol",
+        .name_id = QOL_TXT_CAT_QOL,
+        .help_id = QOL_TXT_CAT_QOL_HELP,
+        .first_setting = 0,
+        .setting_count = 2,
     },
 };
 
 int qol_count(void) {
     return (int)(sizeof(qol_settings) / sizeof(qol_settings[0]));
+}
+
+int qol_category_count(void) {
+    return (int)(sizeof(qol_categories) / sizeof(qol_categories[0]));
 }
 
 int qol_get(int idx) {
@@ -51,4 +67,11 @@ int qol_set(int idx, int value) {
     }
     LOG("[qol] no se pudo guardar %s: %s\n", qol_settings[idx].ini_key, error);
     return -1;
+}
+
+int qol_setting_index_of_category(int cat, int local_idx) {
+    if (cat < 0 || cat >= qol_category_count()) return -1;
+    const QolCategory *c = &qol_categories[cat];
+    if (local_idx < 0 || local_idx >= c->setting_count) return -1;
+    return c->first_setting + local_idx;
 }
