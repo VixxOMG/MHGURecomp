@@ -44,8 +44,12 @@
 // fila del único ajuste en Fase 0
 // #define ROW_ALWAYS_COMBINE 0  // eliminado: ahora se itera sobre qol_settings[]
 
-static int g_in_set = 0;          // estamos dentro del set de Mod Options
-static int g_fill_done = 0;       // la fila "Mod Options" ya se agregó este frame
+// g_in_set: estamos dentro del submenú "Mod Options" (vtable de QoL instalada en
+// el objeto 31). Es la única variable de estado global del menú. Cualquier cambio
+// en esta lógica debe respetar el contrato:
+//   - row == 1  → estamos en "Mod Options" → vtable de QoL debe estar instalada
+//   - row != 1  → estamos en "Opciones del juego" → vtable original debe estar restaurada
+static int g_in_set = 0;
 static uint32_t g_vtable_guest;   // dirección guest de la copia de vtable
 static uint32_t *g_vtable_copy;   // puntero host a la copia (G2H de g_vtable_guest)
 static uint32_t g_text_title;     // buffer guest "Mod Options"
@@ -210,7 +214,6 @@ static void qol_restore_vtable(uint32_t menu) {
     // reinstale la vtable de Mod Options al volver al menú padre
     ST8(menu + MENU_ROW, 0u);
     g_in_set = 0;
-    g_fill_done = 0;  // al salir del set, permitir volver a agregar la fila
 }
 
 // ---- hooks de la lista de Options (sizer / fill / help / runner / close) ----
@@ -251,7 +254,6 @@ static void qol_fill(Cpu *c, uint32_t fill_addr, int options_index) {
     ST32(row1 + 4u, g_text_mod);                           // char* text -> "Mod Options"
     uint32_t help1 = top_help + 12u;
     ST8(help1 + 4u, 0xffu);                                // HELP_NONE
-    g_fill_done = 1;
 }
 
 static void qol_fill_lobby(Cpu *c) { qol_fill(c, FILL_LOBBY, OPTIONS_INDEX_LOBBY); }
@@ -280,27 +282,48 @@ static void qol_help(Cpu *c) {
     }
 }
 
+// Devuelve 1 si el menú actual es la lista de Opciones del juego (lobby o quest).
+static int qol_is_options_menu(uint32_t top) {
+    return top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST;
+}
+
 static void qol_runner(Cpu *c) {
     uint32_t menu = c->r[0];
     uint32_t row = LD8(menu + MENU_ROW);
     uint32_t top = LD32(menu + MENU_TOP);
-    if (g_in_set && row != 1u &&
-        (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
-        // salió de Mod Options (el cursor ya no está en la fila 1): restaurar vtable
-        qol_restore_vtable(menu);
-    } else if (!g_in_set && row == 1u &&
-        (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
-        // entró a Mod Options: instalar vtable sobre el objeto 31
+
+    // Solo actuamos dentro de la lista de Opciones del juego.
+    if (!qol_is_options_menu(top)) {
+        fnhook_call_next(c, RUNNER);
+        return;
+    }
+
+    if (!g_in_set && row == 1u) {
+        // El usuario seleccionó la fila "Mod Options": instalar la vtable de QoL
+        // sobre el objeto 31 para que el juego muestre nuestros ajustes.
         qol_install_vtable(menu);
         g_in_set = 1;
+    } else if (g_in_set && row != 1u) {
+        // El usuario salió de Mod Options (cursor ya no está en la fila 1):
+        // restaurar la vtable original y mover el cursor a fila 0 para que el
+        // menú padre no vuelva a instalar la vtable de QoL automáticamente.
+        qol_restore_vtable(menu);
     }
+
     fnhook_call_next(c, RUNNER);
 }
 
 static void qol_close(Cpu *c) {
     uint32_t menu = c->r[0];
     fnhook_call_next(c, CLOSE);
-    if (g_in_set) {
+    // Siempre restaurar si teníamos la vtable de QoL instalada. Usamos g_in_set
+    // como fuente principal, pero si algo (p. ej. qol_w_frame) la desincronizó,
+    // también verificamos directamente el objeto 31 para no dejar la vtable
+    // de QoL instalada en el menú padre.
+    uint32_t arr = LD32(menu + MENU_OBJECTS);
+    uint32_t obj31 = arr ? LD32(arr + 31u * 4u) : 0u;
+    int vtable_is_ours = obj31 && LD32(obj31 + 0u) == g_vtable_guest + 8u;
+    if (g_in_set || vtable_is_ours) {
         qol_restore_vtable(menu);
         g_in_set = 0;
     }
