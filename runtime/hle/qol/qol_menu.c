@@ -269,7 +269,7 @@ static void qol_w_frame(Cpu *c) {
 static void qol_refresh_texts(void) {
     put_menu_str(g_text_title, QOL_TXT_TITLE);
     put_menu_str(g_text_mod, QOL_TXT_TITLE);
-    put_menu_str(g_text_help, QOL_TXT_HELP);
+    put_menu_str(g_text_help, QOL_TXT_HELP_MOD);
     put_menu_str(g_text_help_mod, QOL_TXT_HELP_MOD);
     put_menu_str(g_text_off, QOL_TXT_OFF);
     put_menu_str(g_text_on, QOL_TXT_ON);
@@ -442,7 +442,7 @@ void qol_init(void) {
     put_menu_str(g_text_title, QOL_TXT_TITLE);
     put_menu_str(g_text_mod, QOL_TXT_TITLE);
     qol_put_str(g_text_game_opt, "Opciones");
-    put_menu_str(g_text_help, QOL_TXT_HELP);
+    put_menu_str(g_text_help, QOL_TXT_HELP_MOD);
     put_menu_str(g_text_help_mod, QOL_TXT_HELP_MOD);
     put_menu_str(g_text_off, QOL_TXT_OFF);
     put_menu_str(g_text_on, QOL_TXT_ON);

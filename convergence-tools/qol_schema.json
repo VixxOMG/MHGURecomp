@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "languages": ["en", "fr", "es", "de", "it", "cht", "chs", "kor"],
+  "ui_texts": {
+    "TITLE": {
+      "en": "Mod Options",
+      "fr": "Options des Mods",
+      "es": "Opciones de Mod",
+      "de": "Mod-Optionen",
+      "it": "Opzioni Mod",
+      "cht": "模組選項",
+      "chs": "模块选项",
+      "kor": "모드 옵션"
+    },
+    "HELP_MOD": {
+      "en": "MHGU Convergence quality-of-life options.",
+      "fr": "Options de qualité de vie de MHGU Convergence.",
+      "es": "Opciones de calidad de vida de MHGU Convergence.",
+      "de": "MHGU Convergence Lebensqualitäts-Optionen.",
+      "it": "Opzioni qualità della vita di MHGU Convergence.",
+      "cht": "MHGU Convergence 生活品質選項。",
+      "chs": "MHGU Convergence 生活品质选项。",
+      "kor": "MHGU Convergence 삶의 질 옵션입니다."
+    },
+    "OFF": {
+      "en": "Off",
+      "fr": "Désactivé",
+      "es": "Apagado",
+      "de": "Aus",
+      "it": "Spento",
+      "cht": "關",
+      "chs": "关",
+      "kor": "끔"
+    },
+    "ON": {
+      "en": "On",
+      "fr": "Activé",
+      "es": "Encendido",
+      "de": "An",
+      "it": "Acceso",
+      "cht": "開",
+      "chs": "开",
+      "kor": "켬"
+    }
+  },
+  "categories": [
+    {
+      "id": "qol",
+      "name": {
+        "en": "Quality of Life",
+        "fr": "Qualité de vie",
+        "es": "Calidad de vida",
+        "de": "Lebensqualität",
+        "it": "Qualità della vita",
+        "cht": "生活品質",
+        "chs": "生活品质",
+        "kor": "삶의 질"
+      },
+      "help": {
+        "en": "General quality-of-life tweaks.",
+        "fr": "Ajustements généraux de qualité de vie.",
+        "es": "Ajustes generales de calidad de vida.",
+        "de": "Allgemeine Lebensqualitäts-Anpassungen.",
+        "it": "Modifiche generali di qualità della vita.",
+        "cht": "一般生活品質調整。",
+        "chs": "一般生活品质调整。",
+        "kor": "일반적인 삶의 질 조정."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "ini_key": "AlwaysCombine",
+      "module": "QoL",
+      "category": "qol",
+      "type": "bool",
+      "default": false,
+      "config_field": "qol_always_combine",
+      "live_getter": "config_live_qol_always_combine",
+      "restart": false,
+      "name": {
+        "en": "Always Combine",
+        "fr": "Toujours combiner",
+        "es": "Combinar siempre",
+        "de": "Immer kombinieren",
+        "it": "Combina sempre",
+        "cht": "總是合併",
+        "chs": "总是合并",
+        "kor": "항상 결합"
+      },
+      "help": {
+        "en": "Combine quest rewards without asking first.",
+        "fr": "Combiner les récompenses de quête sans demander.",
+        "es": "Combina las recompensas de misión sin preguntar primero.",
+        "de": "Quest-Belohnungen automatisch kombinieren.",
+        "it": "Combina le ricompense delle missioni senza chiedere.",
+        "cht": "任務獎勵不詢問直接合併。",
+        "chs": "任务奖励不询问直接合并。",
+        "kor": "퀘스트 보상을 묻지 않고 결합합니다."
+      }
+    },
+    {
+      "ini_key": "NoHotCoolDrinks",
+      "module": "QoL",
+      "category": "qol",
+      "type": "bool",
+      "default": false,
+      "config_field": "qol_no_hot_cool_drinks",
+      "live_getter": "config_live_qol_no_hot_cool_drinks",
+      "restart": false,
+      "name": {
+        "en": "No Hot/Cool Drinks",
+        "fr": "Pas de boissons chaudes/froides",
+        "es": "Sin bebidas calientes/frías",
+        "de": "Keine heißen/kühlen Getränke",
+        "it": "Nessuna bevanda calda/fredda",
+        "cht": "不用冷熱飲料",
+        "chs": "不用冷热饮料",
+        "kor": "따뜻한/시원한 음료 없음"
+      },
+      "help": {
+        "en": "Ignore ambient heat/cold, drinks not required.",
+        "fr": "Ignore la chaleur/froid ambiant, boissons non requises.",
+        "es": "Ignora el calor/frío ambiental, no se requieren bebidas.",
+        "de": "Umgebende Hitze/Kälte ignorieren, Getränke nicht erforderlich.",
+        "it": "Ignora caldo/freddo ambientale, bevande non necessarie.",
+        "cht": "忽略環境冷熱，無需飲料。",
+        "chs": "忽略环境冷热，无需饮料。",
+        "kor": "주변 더위/추위 무시, 음료 필요 없음."
+      }
+    }
+  ]
+}

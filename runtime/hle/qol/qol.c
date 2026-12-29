@@ -4,38 +4,8 @@
 #include "log.h"
 #include "rt.h"
 
-const QolSetting qol_settings[] = {
-    {
-        .ini_key = "AlwaysCombine",
-        .module = "QoL",
-        .offset = offsetof(Config, qol_always_combine),
-        .get_live = config_live_qol_always_combine,
-        .name_id = QOL_TXT_NAME,
-        .help_id = QOL_TXT_HELP,
-        .restart = false,
-        .category_id = 0,  // QoL
-    },
-    {
-        .ini_key = "NoHotCoolDrinks",
-        .module = "QoL",
-        .offset = offsetof(Config, qol_no_hot_cool_drinks),
-        .get_live = config_live_qol_no_hot_cool_drinks,
-        .name_id = QOL_TXT_NAME2,
-        .help_id = QOL_TXT_HELP2,
-        .restart = false,
-        .category_id = 0,  // QoL
-    },
-};
-
-const QolCategory qol_categories[] = {
-    {
-        .id = "qol",
-        .name_id = QOL_TXT_CAT_QOL,
-        .help_id = QOL_TXT_CAT_QOL_HELP,
-        .first_setting = 0,
-        .setting_count = 2,
-    },
-};
+// Tablas generadas desde convergence-tools/qol_schema.json (gen_qol.py).
+#include "qol_tables_gen.inc"
 
 int qol_count(void) {
     return (int)(sizeof(qol_settings) / sizeof(qol_settings[0]));
