@@ -14,6 +14,15 @@ const QolSetting qol_settings[] = {
         .help_id = QOL_TXT_HELP,
         .restart = false,
     },
+    {
+        .ini_key = "NoHotCoolDrinks",
+        .module = "QoL",
+        .offset = offsetof(Config, qol_no_hot_cool_drinks),
+        .get_live = config_live_qol_no_hot_cool_drinks,
+        .name_id = QOL_TXT_NAME2,
+        .help_id = QOL_TXT_HELP2,
+        .restart = false,
+    },
 };
 
 int qol_count(void) {

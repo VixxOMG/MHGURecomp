@@ -42,7 +42,7 @@
 #define OPTIONS_INDEX_QUEST 10
 
 // fila del único ajuste en Fase 0
-#define ROW_ALWAYS_COMBINE 0
+// #define ROW_ALWAYS_COMBINE 0  // eliminado: ahora se itera sobre qol_settings[]
 
 static int g_in_set = 0;          // estamos dentro del set de Mod Options
 static int g_fill_done = 0;       // la fila "Mod Options" ya se agregó este frame
@@ -56,6 +56,7 @@ static uint32_t g_text_off;       // buffer guest "Off"
 static uint32_t g_text_on;        // buffer guest "On"
 static uint32_t g_text_mod;       // buffer guest "Mod Options" para la fila de la lista
 static uint32_t g_text_game_opt;  // buffer guest "Game Options" / "Opciones" para fila 0
+static int g_help_row = 0;        // fila del ajuste cuya ayuda se muestra en redraw
 
 static uint32_t call4_local(Cpu *c, uint32_t fn, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
     uint32_t saved[16];
@@ -85,7 +86,7 @@ static void qol_w_update(Cpu *c) {
 }
 
 static void qol_w_count(Cpu *c) {
-    RET(1u);
+    RET((uint32_t)qol_count());
 }
 
 static void qol_w_title(Cpu *c) {
@@ -95,8 +96,13 @@ static void qol_w_title(Cpu *c) {
 static void qol_w_describe(Cpu *c) {
     // r0=this, r1=record (0x50 bytes), r2=page, r3=row (ver f_7e635c)
     uint32_t record = c->r[1];
+    uint32_t row = c->r[3];
     if (!record) { RET(0u); return; }
-    (void)c->r[0]; (void)c->r[2]; (void)c->r[3];
+    if (row >= (uint32_t)qol_count()) { RET(0u); return; }
+    const QolSetting *s = &qol_settings[row];
+    (void)c->r[0]; (void)c->r[2];
+    put_menu_str(g_text_name, s->name_id);
+    g_help_row = (int)row;  // recordar qué fila se está describiendo (para ayuda en redraw)
     ST32(record + 0x00u, g_text_name);
     ST32(record + 0x04u, 8u);     // kind = labels
     ST8(record + 0x08u, 0u);      // wrap
@@ -110,13 +116,16 @@ static void qol_w_describe(Cpu *c) {
 }
 
 static void qol_w_get(Cpu *c) {
-    RET((uint32_t)qol_get(ROW_ALWAYS_COMBINE));
+    uint32_t row = c->r[2];
+    if (row >= (uint32_t)qol_count()) { RET(0u); return; }
+    RET((uint32_t)qol_get((int)row));
 }
 
 static void qol_w_set(Cpu *c) {
     // r0=this, r1=page, r2=row, r3=record, sp[0]=value (ARM AAPCS)
-    qol_set(ROW_ALWAYS_COMBINE, (int)LD32(c->r[13]));
-    (void)c->r[0];
+    uint32_t row = c->r[2];
+    if (row >= (uint32_t)qol_count()) { RET(0u); return; }
+    qol_set((int)row, (int)LD32(c->r[13]));
     RET(0u);
 }
 
@@ -129,8 +138,16 @@ static void qol_w_redraw(Cpu *c) {
     // r0=this; base redraw + barra de ayuda con la ayuda de la fila
     uint32_t this = c->r[0];
     call4_local(c, BASE_REDRAW, this, 0, 0, 0);
-    uint32_t text_guest = g_in_set ? g_text_help : g_text_help_mod;
-    put_menu_str(text_guest, g_in_set ? QOL_TXT_HELP : QOL_TXT_HELP_MOD);
+    uint32_t text_guest;
+    if (g_in_set && qol_count() > 0) {
+        const QolSetting *s = &qol_settings[g_help_row];
+        const char *help_text = qol_text(s->help_id, qol_language());
+        qol_put_str(g_text_help, help_text);
+        text_guest = g_text_help;
+    } else {
+        text_guest = g_text_help_mod;
+        put_menu_str(text_guest, QOL_TXT_HELP_MOD);
+    }
     uint32_t sp = c->r[13];
     c->r[13] = sp - 16u;
     ST32(sp - 16u, 0u);
@@ -265,13 +282,13 @@ static void qol_runner(Cpu *c) {
     uint32_t step = LD32(menu + MENU_STEP);
     uint32_t row = LD8(menu + MENU_ROW);
     uint32_t top = LD32(menu + MENU_TOP);
-    if (step == 0u && row == 1u &&
+    if (step == 0u && row == 1u && !g_in_set &&
         (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
         qol_install_vtable(menu);
         g_in_set = 1;
-    } else if (step == 0u && row == 0u &&
+    } else if (step == 0u && row == 0u && !g_in_set &&
         (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
-        qol_restore_vtable(menu);
+        // fila 0 del menú principal = "Opciones del juego", nada especial
     }
     fnhook_call_next(c, RUNNER);
 }
@@ -279,7 +296,10 @@ static void qol_runner(Cpu *c) {
 static void qol_close(Cpu *c) {
     uint32_t menu = c->r[0];
     fnhook_call_next(c, CLOSE);
-    qol_restore_vtable(menu);
+    if (g_in_set) {
+        qol_restore_vtable(menu);
+        g_in_set = 0;
+    }
 }
 
 void qol_init(void) {

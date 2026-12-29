@@ -158,7 +158,8 @@
     /* [Quest Rewards] */                                                                           \
     .quest_hold_send = 1,                                                                           \
     /* [QoL] */                                                                                     \
-    .qol_always_combine = 0,                                                                        \
+    .qol_always_combine = 0,
+    .qol_no_hot_cool_drinks = 0,                                                                        \
     /* [Discord] */                                                                                 \
     .discord = 1,                                                                                   \
     .discord_hunter = 1,                                                                            \
@@ -739,6 +740,9 @@ static const char DEFAULT_INI[] =
     "; Combine quest rewards without asking first.\n"
     "; Default: Off\n"
     "AlwaysCombine = Off\n"
+    "; Ignore ambient heat/cold, no hot or cool drinks required.\n"
+    "; Default: Off\n"
+    "NoHotCoolDrinks = Off\n"
     "\n"
     "[Discord]\n"
     "; Show what you're doing in the game on your Discord profile (Discord must be running on this computer):\n"
