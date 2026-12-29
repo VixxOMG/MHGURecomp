@@ -286,6 +286,10 @@ static void qol_runner(Cpu *c) {
         (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
         qol_install_vtable(menu);
         g_in_set = 1;
+    } else if (step == 0u && row == 0u && g_in_set &&
+        (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
+        // salió de Mod Options al volver a "Opciones del juego": restaurar vtable
+        qol_restore_vtable(menu);
     } else if (step == 0u && row == 0u && !g_in_set &&
         (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
         // fila 0 del menú principal = "Opciones del juego", nada especial
