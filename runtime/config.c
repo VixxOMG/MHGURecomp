@@ -158,7 +158,7 @@
     /* [Quest Rewards] */                                                                           \
     .quest_hold_send = 1,                                                                           \
     /* [QoL] */                                                                                     \
-    .qol_always_combine = 0,
+    .qol_always_combine = 0,                                                                        \
     .qol_no_hot_cool_drinks = 0,                                                                        \
     /* [Discord] */                                                                                 \
     .discord = 1,                                                                                   \

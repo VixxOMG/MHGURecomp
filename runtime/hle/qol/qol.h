@@ -20,5 +20,6 @@ int qol_count(void);          // número de ajustes registrados
 int qol_get(int idx);         // valor actual (0/1) del ajuste idx
 int qol_set(int idx, int value); // guarda el ajuste idx y publica el live
 void qol_init(void);          // instala los hooks del menú Mod Options
+void no_hot_cool_drinks_init(void);  // ignora calor/frío ambiental del cazador local
 
 #endif
