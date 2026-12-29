@@ -73,6 +73,8 @@ static int log_level = 1;  // Forge LogLevel: 0 debug, 1 info, 2 warn, 3 error (
 
 static uint32_t text_addr(uint32_t off) { return main_text + off; }
 
+uint32_t rt_main_text(void) { return main_text; }
+
 // A symbol of the game's modules, or 0 (logged once): the SDK of a build this port doesn't know may lack it, and a
 // plugin's call then fails instead of the process (guest_sym is fatal)
 static uint32_t gsym(const char *name) {
