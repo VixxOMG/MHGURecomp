@@ -46,7 +46,6 @@
 
 static int g_in_set = 0;          // estamos dentro del set de Mod Options
 static int g_fill_done = 0;       // la fila "Mod Options" ya se agregó este frame
-static int g_block_reinstall = 0; // evita reinstalar justo tras salir de Mod Options
 static uint32_t g_vtable_guest;   // dirección guest de la copia de vtable
 static uint32_t *g_vtable_copy;   // puntero host a la copia (G2H de g_vtable_guest)
 static uint32_t g_text_title;     // buffer guest "Mod Options"
@@ -207,9 +206,11 @@ static void qol_restore_vtable(uint32_t menu) {
     uint32_t arr = LD32(menu + MENU_OBJECTS);
     uint32_t obj31 = arr ? LD32(arr + 31u * 4u) : 0u;
     if (obj31) ST32(obj31 + 0u, VTABLE_FORGAME);
+    // mover el cursor a la fila 0 ("Opciones del juego") para que no se
+    // reinstale la vtable de Mod Options al volver al menú padre
+    ST8(menu + MENU_ROW, 0u);
     g_in_set = 0;
     g_fill_done = 0;  // al salir del set, permitir volver a agregar la fila
-    g_block_reinstall = 1;  // evitar reinstalar inmediatamente al volver al menú padre
 }
 
 // ---- hooks de la lista de Options (sizer / fill / help / runner / close) ----
@@ -281,21 +282,18 @@ static void qol_help(Cpu *c) {
 
 static void qol_runner(Cpu *c) {
     uint32_t menu = c->r[0];
-    uint32_t step = LD32(menu + MENU_STEP);
     uint32_t row = LD8(menu + MENU_ROW);
     uint32_t top = LD32(menu + MENU_TOP);
-    if (step == 0u && row == 1u && !g_in_set && !g_block_reinstall &&
+    if (g_in_set && row != 1u &&
         (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
+        // salió de Mod Options (el cursor ya no está en la fila 1): restaurar vtable
+        qol_restore_vtable(menu);
+    } else if (!g_in_set && row == 1u &&
+        (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
+        // entró a Mod Options: instalar vtable sobre el objeto 31
         qol_install_vtable(menu);
         g_in_set = 1;
-    } else if (step == 0u && g_in_set &&
-        (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
-        // estamos en el menú de Opciones del juego y aún dentro del set de Mods:
-        // restaurar para mostrar Opciones del juego correctamente
-        qol_restore_vtable(menu);
     }
-    // desbloquear reinstalación tras un frame con step != 0
-    if (g_block_reinstall && step != 0u) g_block_reinstall = 0;
     fnhook_call_next(c, RUNNER);
 }
 
