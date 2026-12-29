@@ -46,6 +46,7 @@
 
 static int g_in_set = 0;          // estamos dentro del set de Mod Options
 static int g_fill_done = 0;       // la fila "Mod Options" ya se agregó este frame
+static int g_block_reinstall = 0; // evita reinstalar justo tras salir de Mod Options
 static uint32_t g_vtable_guest;   // dirección guest de la copia de vtable
 static uint32_t *g_vtable_copy;   // puntero host a la copia (G2H de g_vtable_guest)
 static uint32_t g_text_title;     // buffer guest "Mod Options"
@@ -208,6 +209,7 @@ static void qol_restore_vtable(uint32_t menu) {
     if (obj31) ST32(obj31 + 0u, VTABLE_FORGAME);
     g_in_set = 0;
     g_fill_done = 0;  // al salir del set, permitir volver a agregar la fila
+    g_block_reinstall = 1;  // evitar reinstalar inmediatamente al volver al menú padre
 }
 
 // ---- hooks de la lista de Options (sizer / fill / help / runner / close) ----
@@ -282,18 +284,18 @@ static void qol_runner(Cpu *c) {
     uint32_t step = LD32(menu + MENU_STEP);
     uint32_t row = LD8(menu + MENU_ROW);
     uint32_t top = LD32(menu + MENU_TOP);
-    if (step == 0u && row == 1u && !g_in_set &&
+    if (step == 0u && row == 1u && !g_in_set && !g_block_reinstall &&
         (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
         qol_install_vtable(menu);
         g_in_set = 1;
-    } else if (step == 0u && row == 0u && g_in_set &&
+    } else if (step == 0u && g_in_set &&
         (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
-        // salió de Mod Options al volver a "Opciones del juego": restaurar vtable
+        // estamos en el menú de Opciones del juego y aún dentro del set de Mods:
+        // restaurar para mostrar Opciones del juego correctamente
         qol_restore_vtable(menu);
-    } else if (step == 0u && row == 0u && !g_in_set &&
-        (top == OPTIONS_INDEX_LOBBY || top == OPTIONS_INDEX_QUEST)) {
-        // fila 0 del menú principal = "Opciones del juego", nada especial
     }
+    // desbloquear reinstalación tras un frame con step != 0
+    if (g_block_reinstall && step != 0u) g_block_reinstall = 0;
     fnhook_call_next(c, RUNNER);
 }
 
