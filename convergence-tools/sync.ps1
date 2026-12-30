@@ -8,10 +8,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 
-function Invoke-Git([string[]]$Args) {
-    Write-Host "> git $($Args -join ' ')"
-    & git -C $repo @Args
-    if ($LASTEXITCODE -ne 0) { throw "git $($Args -join ' ') fallo ($LASTEXITCODE)" }
+function Invoke-Git([string[]]$GitArgs) {
+    Write-Host "> git $($GitArgs -join ' ')"
+    & git -C $repo @GitArgs
+    if ($LASTEXITCODE -ne 0) { throw "git $($GitArgs -join ' ') fallo ($LASTEXITCODE)" }
 }
 
 $dirty = & git -C $repo status --porcelain
