@@ -70,7 +70,7 @@ typedef struct {
     int bonus_content;        // free downloads copied from a donor save into saves without any (runtime/services/bonus.c)
     int village_in_hub;       // L / R at the Hub's / Pub's quest counter switch to Village quests (runtime/hle/villagehub.c)
     int quest_hold_send;      // [Quest Rewards] HoldASend: A held on the Reward Box sends the items one after another (runtime/hle/rewardbox.c)
-    int qol_always_combine;   // [QoL] AlwaysCombine: combine quest rewards without asking (runtime/hle/qol/)
+    int qol_always_combine;   // [QoL] AlwaysCombine: 100% item combination success rate (runtime/hle/qol/)
     int qol_no_hot_cool_drinks;  // [QoL] NoHotCoolDrinks: ignore ambient heat/cold, no drinks required (runtime/hle/qol/)
     int share_urgent;         // an unlocked Urgent quest someone else posted counts when cleared (runtime/hle/urgentcredit.c)
     int share_deviant;        // the same for an unlocked Deviant (Special Permit) quest (runtime/hle/urgentcredit.c)
