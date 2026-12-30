@@ -34,6 +34,7 @@
 #define HELP_BAR      0x85e5bcu
 #define BASE_REDRAW   0x7e635cu
 #define FORGAME_UPDATE 0x7e7000u
+#define EDIT_SET       0x74ecc0u   // cursor +0x4: entrar/salir del modo edición
 #define VTABLE_FORGAME 0x1972c88u
 #define VTABLE_COPY_BASE (VTABLE_FORGAME - 8u)  // 0x1972c80, 2 header + 41 words = 43
 
@@ -73,6 +74,7 @@ static uint32_t g_text_off;       // buffer guest "Off"
 static uint32_t g_text_on;        // buffer guest "On"
 static uint32_t g_text_mod;       // buffer guest "Mod Options" para la fila de la lista
 static uint32_t g_text_game_opt;  // buffer guest "Game Options" / "Opciones" para fila 0
+static uint32_t g_text_empty;     // buffer guest "" para filas acción (categorías)
 
 static void qol_restore_vtable(uint32_t menu);  // forward: usada por qol_w_frame
 
@@ -137,12 +139,11 @@ static void qol_w_describe(Cpu *c) {
         ST32(record + 0x00u, name_buf);
         ST32(record + 0x04u, 8u);     // kind = labels
         ST8(record + 0x08u, 0u);      // wrap
-        ST16(record + 0x0au, 0u);     // min
-        ST16(record + 0x0cu, 1u);     // max
-        ST8(record + 0x0eu, 2u);      // label_count
-        ST32(record + 0x10u, g_text_off);
-        ST32(record + 0x14u, g_text_on);
-        for (int i = 2; i < 16; i++) ST32(record + 0x10u + 4u * (uint32_t)i, 0u);
+        ST16(record + 0x0au, 0u);     // min = max = 0 -> fila acción (A entra, Izq/Der no)
+        ST16(record + 0x0cu, 0u);
+        ST8(record + 0x0eu, 1u);      // una sola etiqueta vacía: sin "Apagado"/"Encendido"
+        ST32(record + 0x10u, g_text_empty);
+        for (int i = 1; i < 16; i++) ST32(record + 0x10u + 4u * (uint32_t)i, 0u);
     } else if (g_menu_level == MENU_LEVEL_SETTING) {
         if (row >= (uint32_t)qol_categories[g_current_cat].setting_count) { RET(0u); return; }
         int idx = qol_setting_index_of_category(g_current_cat, (int)row);
@@ -183,11 +184,7 @@ static void qol_w_set(Cpu *c) {
     // r0=this, r1=page, r2=row, r3=record, sp[0]=value (ARM AAPCS)
     uint32_t row = c->r[2];
     if (g_menu_level == MENU_LEVEL_CATS) {
-        // Seleccionar una categoría: entrar en sus ajustes (nivel 2).
-        if (row < (uint32_t)qol_category_count()) {
-            g_current_cat = (int)row;
-            g_menu_level = MENU_LEVEL_SETTING;
-        }
+        // Las categorías son filas acción: A entra por qol_w_state, no por set.
         RET(0u);
         return;
     }
@@ -202,7 +199,19 @@ static void qol_w_set(Cpu *c) {
 }
 
 static void qol_w_state(Cpu *c) {
-    (void)c->r[0];
+    // r0=this, r1=cursor (+0x4c), r2=row, r3=record; llamado por A (state 2).
+    uint32_t this = c->r[0];
+    if (g_menu_level == MENU_LEVEL_CATS && LD32(this + 0x74u) == 2u) {
+        uint32_t row = c->r[2];
+        if (row < (uint32_t)qol_category_count()) {
+            g_current_cat = (int)row;
+            g_menu_level = MENU_LEVEL_SETTING;
+        }
+        // Salir del modo edición como el juego (0x5e5bc4): cursor+4 = 0, state 1, dirty bit.
+        call4_local(c, EDIT_SET, c->r[1], 0u, 0u, 0u);
+        ST32(this + 0x74u, 1u);
+        ST32(this + 0x78u, LD32(this + 0x78u) | 1u);
+    }
     RET(0u);
 }
 
@@ -273,6 +282,7 @@ static void qol_refresh_texts(void) {
     put_menu_str(g_text_help_mod, QOL_TXT_HELP_MOD);
     put_menu_str(g_text_off, QOL_TXT_OFF);
     put_menu_str(g_text_on, QOL_TXT_ON);
+    qol_put_str(g_text_empty, "");
 }
 
 static void qol_install_vtable(uint32_t menu) {
@@ -436,6 +446,7 @@ void qol_init(void) {
     g_text_on = hle_alloc(32);
     g_text_mod = hle_alloc(256);
     g_text_game_opt = hle_alloc(256);
+    g_text_empty = hle_alloc(32);
     g_vtable_guest = hle_alloc(43u * 4u);
     g_vtable_copy = (uint32_t *)G2H(g_vtable_guest);
 
@@ -446,6 +457,7 @@ void qol_init(void) {
     put_menu_str(g_text_help_mod, QOL_TXT_HELP_MOD);
     put_menu_str(g_text_off, QOL_TXT_OFF);
     put_menu_str(g_text_on, QOL_TXT_ON);
+    qol_put_str(g_text_empty, "");
 
     fnhook_set_outer(SIZER_LOBBY, hle_register("qol:sizer_lobby", qol_sizer_lobby));
     fnhook_set_outer(SIZER_QUEST, hle_register("qol:sizer_quest", qol_sizer_quest));
