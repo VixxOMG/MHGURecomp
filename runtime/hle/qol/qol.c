@@ -33,6 +33,7 @@ int qol_set(int idx, int value) {
     if (config_save(&c, error, sizeof error)) {
         LOG("[qol] %s = %s\n", qol_settings[idx].ini_key, want ? "On" : "Off");
         config_store_loaded(&c);  // sincroniza valores live (config_live_*)
+        map_options_apply();      // aplica en caliente los parches de mapa/marcadores
         return 0;
     }
     LOG("[qol] no se pudo guardar %s: %s\n", qol_settings[idx].ini_key, error);

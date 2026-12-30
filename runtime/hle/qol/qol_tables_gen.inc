@@ -30,6 +30,26 @@ const QolSetting qol_settings[] = {
         .restart = false,
         .category_id = 0,
     },
+    {
+        .ini_key = "AutoDisplayMap",
+        .module = "QoL",
+        .offset = offsetof(Config, qol_auto_display_map),
+        .get_live = config_live_qol_auto_display_map,
+        .name_id = QOL_TXT_S_AUTODISPLAYMAP_NAME,
+        .help_id = QOL_TXT_S_AUTODISPLAYMAP_HELP,
+        .restart = false,
+        .category_id = 0,
+    },
+    {
+        .ini_key = "MarkLargeMonsters",
+        .module = "QoL",
+        .offset = offsetof(Config, qol_mark_large_monsters),
+        .get_live = config_live_qol_mark_large_monsters,
+        .name_id = QOL_TXT_S_MARKLARGEMONSTERS_NAME,
+        .help_id = QOL_TXT_S_MARKLARGEMONSTERS_HELP,
+        .restart = false,
+        .category_id = 0,
+    },
 };
 
 const QolCategory qol_categories[] = {
@@ -38,6 +58,6 @@ const QolCategory qol_categories[] = {
         .name_id = QOL_TXT_CAT_QOL,
         .help_id = QOL_TXT_CAT_QOL_HELP,
         .first_setting = 0,
-        .setting_count = 3,
+        .setting_count = 5,
     },
 };

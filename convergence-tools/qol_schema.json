@@ -158,6 +158,66 @@
         "chs": "将随从猫干劲维持在 99。",
         "kor": "아이루 의욕을 99로 유지합니다."
       }
+    },
+    {
+      "ini_key": "AutoDisplayMap",
+      "module": "QoL",
+      "category": "qol",
+      "type": "bool",
+      "default": false,
+      "config_field": "qol_auto_display_map",
+      "live_getter": "config_live_qol_auto_display_map",
+      "restart": false,
+      "name": {
+        "en": "Auto Display Map",
+        "fr": "Affichage auto de la carte",
+        "es": "Mostrar mapa automáticamente",
+        "de": "Karte automatisch anzeigen",
+        "it": "Mostra mappa automaticamente",
+        "cht": "自動顯示地圖",
+        "chs": "自动显示地图",
+        "kor": "지도 자동 표시"
+      },
+      "help": {
+        "en": "Always show the map in the field.",
+        "fr": "Toujours afficher la carte sur le terrain.",
+        "es": "Muestra el mapa siempre en el campo.",
+        "de": "Zeigt die Karte im Gelände immer an.",
+        "it": "Mostra sempre la mappa sul campo.",
+        "cht": "在野外總是顯示地圖。",
+        "chs": "在野外总是显示地图。",
+        "kor": "필드에서 지도를 항상 표시합니다."
+      }
+    },
+    {
+      "ini_key": "MarkLargeMonsters",
+      "module": "QoL",
+      "category": "qol",
+      "type": "bool",
+      "default": false,
+      "config_field": "qol_mark_large_monsters",
+      "live_getter": "config_live_qol_mark_large_monsters",
+      "restart": false,
+      "name": {
+        "en": "Mark Large Monsters",
+        "fr": "Marquer les gros monstres",
+        "es": "Marcar monstruos grandes",
+        "de": "Große Monster markieren",
+        "it": "Segna i mostri grandi",
+        "cht": "標記大型魔物",
+        "chs": "标记大型怪物",
+        "kor": "대형 몬스터 표시"
+      },
+      "help": {
+        "en": "Always show large monster markers on the map.",
+        "fr": "Toujours afficher les marqueurs des gros monstres.",
+        "es": "Muestra siempre los marcadores de monstruos grandes.",
+        "de": "Zeigt immer Markierungen großer Monster an.",
+        "it": "Mostra sempre i segnali dei mostri grandi.",
+        "cht": "總是顯示大型魔物的地圖標記。",
+        "chs": "总是显示大型怪物的地图标记。",
+        "kor": "지도에 대형 몬스터 표시를 항상 보여줍니다."
+      }
     }
   ]
 }

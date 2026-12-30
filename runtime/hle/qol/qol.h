@@ -37,5 +37,7 @@ void qol_init(void);                  // instala los hooks del menú Mod Options
 void no_hot_cool_drinks_init(void);   // ignora calor/frío ambiental del cazador local
 void always_combine_init(void);       // fija la tasa de combinación de objetos al 100 %
 void max_palico_enthusiasm_init(void); // mantiene el entusiasmo de los Palicos en 99
+void map_options_init(void);          // AutoDisplayMap y MarkLargeMonsters (parches de una palabra)
+void map_options_apply(void);         // aplica en caliente el estado de ambos parches
 
 #endif

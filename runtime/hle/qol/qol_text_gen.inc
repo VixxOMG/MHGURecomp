@@ -13,6 +13,10 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Ignore ambient heat/cold, drinks not required.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
         "Max Palico Enthusiasm", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
         "Keep Palico enthusiasm locked at 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
+        "Auto Display Map", // QOL_TXT_S_AUTODISPLAYMAP_NAME
+        "Always show the map in the field.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
+        "Mark Large Monsters", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
+        "Always show large monster markers on the map.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
     },
     { // QOL_FR
         "Options des Mods", // QOL_TXT_TITLE
@@ -27,6 +31,10 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Ignore la chaleur/froid ambiant, boissons non requises.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
         "Enthousiasme Palico max", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
         "Maintient l'enthousiasme des Palicos à 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
+        "Affichage auto de la carte", // QOL_TXT_S_AUTODISPLAYMAP_NAME
+        "Toujours afficher la carte sur le terrain.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
+        "Marquer les gros monstres", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
+        "Toujours afficher les marqueurs des gros monstres.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
     },
     { // QOL_ES
         "Opciones de Mod", // QOL_TXT_TITLE
@@ -41,6 +49,10 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Ignora el calor/frío ambiental, no se requieren bebidas.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
         "Entusiasmo Palico al máximo", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
         "Mantiene el entusiasmo de los Palicos en 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
+        "Mostrar mapa automáticamente", // QOL_TXT_S_AUTODISPLAYMAP_NAME
+        "Muestra el mapa siempre en el campo.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
+        "Marcar monstruos grandes", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
+        "Muestra siempre los marcadores de monstruos grandes.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
     },
     { // QOL_DE
         "Mod-Optionen", // QOL_TXT_TITLE
@@ -55,6 +67,10 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Umgebende Hitze/Kälte ignorieren, Getränke nicht erforderlich.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
         "Max. Palico-Begeisterung", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
         "Hält die Palico-Begeisterung auf 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
+        "Karte automatisch anzeigen", // QOL_TXT_S_AUTODISPLAYMAP_NAME
+        "Zeigt die Karte im Gelände immer an.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
+        "Große Monster markieren", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
+        "Zeigt immer Markierungen großer Monster an.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
     },
     { // QOL_IT
         "Opzioni Mod", // QOL_TXT_TITLE
@@ -69,6 +85,10 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Ignora caldo/freddo ambientale, bevande non necessarie.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
         "Entusiasmo Palico max", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
         "Mantiene l'entusiasmo dei Palico a 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
+        "Mostra mappa automaticamente", // QOL_TXT_S_AUTODISPLAYMAP_NAME
+        "Mostra sempre la mappa sul campo.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
+        "Segna i mostri grandi", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
+        "Mostra sempre i segnali dei mostri grandi.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
     },
     { // QOL_CHT
         "模組選項", // QOL_TXT_TITLE
@@ -83,6 +103,10 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "忽略環境冷熱，無需飲料。", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
         "隨從貓幹勁最大", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
         "將隨從貓幹勁維持在 99。", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
+        "自動顯示地圖", // QOL_TXT_S_AUTODISPLAYMAP_NAME
+        "在野外總是顯示地圖。", // QOL_TXT_S_AUTODISPLAYMAP_HELP
+        "標記大型魔物", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
+        "總是顯示大型魔物的地圖標記。", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
     },
     { // QOL_CHS
         "模块选项", // QOL_TXT_TITLE
@@ -97,6 +121,10 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "忽略环境冷热，无需饮料。", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
         "随从猫干劲最大", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
         "将随从猫干劲维持在 99。", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
+        "自动显示地图", // QOL_TXT_S_AUTODISPLAYMAP_NAME
+        "在野外总是显示地图。", // QOL_TXT_S_AUTODISPLAYMAP_HELP
+        "标记大型怪物", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
+        "总是显示大型怪物的地图标记。", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
     },
     { // QOL_KOR
         "모드 옵션", // QOL_TXT_TITLE
@@ -111,5 +139,9 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "주변 더위/추위 무시, 음료 필요 없음.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
         "아이루 의욕 최대", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
         "아이루 의욕을 99로 유지합니다.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
+        "지도 자동 표시", // QOL_TXT_S_AUTODISPLAYMAP_NAME
+        "필드에서 지도를 항상 표시합니다.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
+        "대형 몬스터 표시", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
+        "지도에 대형 몬스터 표시를 항상 보여줍니다.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
     },
 };
