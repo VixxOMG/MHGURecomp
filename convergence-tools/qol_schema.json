@@ -89,14 +89,14 @@
         "kor": "항상 결합"
       },
       "help": {
-        "en": "Combine quest rewards without asking first.",
-        "fr": "Combiner les récompenses de quête sans demander.",
-        "es": "Combina las recompensas de misión sin preguntar primero.",
-        "de": "Quest-Belohnungen automatisch kombinieren.",
-        "it": "Combina le ricompense delle missioni senza chiedere.",
-        "cht": "任務獎勵不詢問直接合併。",
-        "chs": "任务奖励不询问直接合并。",
-        "kor": "퀘스트 보상을 묻지 않고 결합합니다."
+        "en": "Item combination always succeeds (100% rate).",
+        "fr": "La combinaison d'objets réussit toujours (100 %).",
+        "es": "La combinación de objetos siempre tiene 100 % de éxito.",
+        "de": "Gegenstandskombination gelingt immer (100 %).",
+        "it": "La combinazione di oggetti riesce sempre (100%).",
+        "cht": "道具調和成功率固定為 100%。",
+        "chs": "道具调和成功率固定为 100%。",
+        "kor": "아이템 조합이 항상 100% 성공합니다."
       }
     },
     {
