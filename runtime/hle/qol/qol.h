@@ -35,5 +35,6 @@ int qol_set(int idx, int value);      // guarda el ajuste idx y publica el live
 int qol_setting_index_of_category(int cat, int local_idx); // índice plano del ajuste local_idx dentro de la categoría cat
 void qol_init(void);                  // instala los hooks del menú Mod Options
 void no_hot_cool_drinks_init(void);   // ignora calor/frío ambiental del cazador local
+void always_combine_init(void);       // fija la tasa de combinación de objetos al 100 %
 
 #endif

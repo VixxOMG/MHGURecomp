@@ -455,5 +455,6 @@ void qol_init(void) {
     fnhook_set_outer(RUNNER, hle_register("qol:runner", qol_runner));
     fnhook_set_outer(CLOSE, hle_register("qol:close", qol_close));
     no_hot_cool_drinks_init();
+    always_combine_init();
     LOG("[qol] menú Mod Options instalado (con soporte de categorías)\n");
 }
