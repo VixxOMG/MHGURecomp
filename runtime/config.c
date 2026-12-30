@@ -160,6 +160,7 @@
     /* [QoL] */                                                                                     \
     .qol_always_combine = 0,                                                                        \
     .qol_no_hot_cool_drinks = 0,                                                                        \
+    .qol_max_palico_enthusiasm = 0,                                                                 \
     /* [Discord] */                                                                                 \
     .discord = 1,                                                                                   \
     .discord_hunter = 1,                                                                            \
@@ -1146,6 +1147,7 @@ const ConfigSetting g_settings[] = {
     ON_OFF("Quest Rewards", "HoldASend", quest_hold_send, false),
     ON_OFF("QoL", "AlwaysCombine", qol_always_combine, false),
     ON_OFF("QoL", "NoHotCoolDrinks", qol_no_hot_cool_drinks, false),
+    ON_OFF("QoL", "MaxPalicoEnthusiasm", qol_max_palico_enthusiasm, false),
     // (crossplay: runtime/net reads these from g_config, so a change takes effect at the next start)
     {"Multiplayer", "RyuServers", SET_TEXT, F(ldn_ryu_servers), sizeof g_config.ldn_ryu_servers, 0, 0, NULL, NULL, true, ERR_CROSSPLAY},
     {"Multiplayer", "RyuHost", SET_TEXT, F(ldn_ryu_host), sizeof g_config.ldn_ryu_host, 0, 0, NULL, NULL, true, ERR_CROSSPLAY},

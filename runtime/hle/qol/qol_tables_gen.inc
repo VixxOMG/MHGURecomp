@@ -20,6 +20,16 @@ const QolSetting qol_settings[] = {
         .restart = false,
         .category_id = 0,
     },
+    {
+        .ini_key = "MaxPalicoEnthusiasm",
+        .module = "QoL",
+        .offset = offsetof(Config, qol_max_palico_enthusiasm),
+        .get_live = config_live_qol_max_palico_enthusiasm,
+        .name_id = QOL_TXT_S_MAXPALICOENTHUSIASM_NAME,
+        .help_id = QOL_TXT_S_MAXPALICOENTHUSIASM_HELP,
+        .restart = false,
+        .category_id = 0,
+    },
 };
 
 const QolCategory qol_categories[] = {
@@ -28,6 +38,6 @@ const QolCategory qol_categories[] = {
         .name_id = QOL_TXT_CAT_QOL,
         .help_id = QOL_TXT_CAT_QOL_HELP,
         .first_setting = 0,
-        .setting_count = 2,
+        .setting_count = 3,
     },
 };

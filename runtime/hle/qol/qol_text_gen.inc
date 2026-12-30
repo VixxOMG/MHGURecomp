@@ -11,6 +11,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Item combination always succeeds (100% rate).", // QOL_TXT_S_ALWAYSCOMBINE_HELP
         "No Hot/Cool Drinks", // QOL_TXT_S_NOHOTCOOLDRINKS_NAME
         "Ignore ambient heat/cold, drinks not required.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
+        "Max Palico Enthusiasm", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
+        "Keep Palico enthusiasm locked at 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
     },
     { // QOL_FR
         "Options des Mods", // QOL_TXT_TITLE
@@ -23,6 +25,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "La combinaison d'objets réussit toujours (100 %).", // QOL_TXT_S_ALWAYSCOMBINE_HELP
         "Pas de boissons chaudes/froides", // QOL_TXT_S_NOHOTCOOLDRINKS_NAME
         "Ignore la chaleur/froid ambiant, boissons non requises.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
+        "Enthousiasme Palico max", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
+        "Maintient l'enthousiasme des Palicos à 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
     },
     { // QOL_ES
         "Opciones de Mod", // QOL_TXT_TITLE
@@ -35,6 +39,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "La combinación de objetos siempre tiene 100 % de éxito.", // QOL_TXT_S_ALWAYSCOMBINE_HELP
         "Sin bebidas calientes/frías", // QOL_TXT_S_NOHOTCOOLDRINKS_NAME
         "Ignora el calor/frío ambiental, no se requieren bebidas.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
+        "Entusiasmo Palico al máximo", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
+        "Mantiene el entusiasmo de los Palicos en 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
     },
     { // QOL_DE
         "Mod-Optionen", // QOL_TXT_TITLE
@@ -47,6 +53,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Gegenstandskombination gelingt immer (100 %).", // QOL_TXT_S_ALWAYSCOMBINE_HELP
         "Keine heißen/kühlen Getränke", // QOL_TXT_S_NOHOTCOOLDRINKS_NAME
         "Umgebende Hitze/Kälte ignorieren, Getränke nicht erforderlich.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
+        "Max. Palico-Begeisterung", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
+        "Hält die Palico-Begeisterung auf 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
     },
     { // QOL_IT
         "Opzioni Mod", // QOL_TXT_TITLE
@@ -59,6 +67,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "La combinazione di oggetti riesce sempre (100%).", // QOL_TXT_S_ALWAYSCOMBINE_HELP
         "Nessuna bevanda calda/fredda", // QOL_TXT_S_NOHOTCOOLDRINKS_NAME
         "Ignora caldo/freddo ambientale, bevande non necessarie.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
+        "Entusiasmo Palico max", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
+        "Mantiene l'entusiasmo dei Palico a 99.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
     },
     { // QOL_CHT
         "模組選項", // QOL_TXT_TITLE
@@ -71,6 +81,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "道具調和成功率固定為 100%。", // QOL_TXT_S_ALWAYSCOMBINE_HELP
         "不用冷熱飲料", // QOL_TXT_S_NOHOTCOOLDRINKS_NAME
         "忽略環境冷熱，無需飲料。", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
+        "隨從貓幹勁最大", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
+        "將隨從貓幹勁維持在 99。", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
     },
     { // QOL_CHS
         "模块选项", // QOL_TXT_TITLE
@@ -83,6 +95,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "道具调和成功率固定为 100%。", // QOL_TXT_S_ALWAYSCOMBINE_HELP
         "不用冷热饮料", // QOL_TXT_S_NOHOTCOOLDRINKS_NAME
         "忽略环境冷热，无需饮料。", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
+        "随从猫干劲最大", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
+        "将随从猫干劲维持在 99。", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
     },
     { // QOL_KOR
         "모드 옵션", // QOL_TXT_TITLE
@@ -95,5 +109,7 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "아이템 조합이 항상 100% 성공합니다.", // QOL_TXT_S_ALWAYSCOMBINE_HELP
         "따뜻한/시원한 음료 없음", // QOL_TXT_S_NOHOTCOOLDRINKS_NAME
         "주변 더위/추위 무시, 음료 필요 없음.", // QOL_TXT_S_NOHOTCOOLDRINKS_HELP
+        "아이루 의욕 최대", // QOL_TXT_S_MAXPALICOENTHUSIASM_NAME
+        "아이루 의욕을 99로 유지합니다.", // QOL_TXT_S_MAXPALICOENTHUSIASM_HELP
     },
 };

@@ -128,6 +128,36 @@
         "chs": "忽略环境冷热，无需饮料。",
         "kor": "주변 더위/추위 무시, 음료 필요 없음."
       }
+    },
+    {
+      "ini_key": "MaxPalicoEnthusiasm",
+      "module": "QoL",
+      "category": "qol",
+      "type": "bool",
+      "default": false,
+      "config_field": "qol_max_palico_enthusiasm",
+      "live_getter": "config_live_qol_max_palico_enthusiasm",
+      "restart": false,
+      "name": {
+        "en": "Max Palico Enthusiasm",
+        "fr": "Enthousiasme Palico max",
+        "es": "Entusiasmo Palico al máximo",
+        "de": "Max. Palico-Begeisterung",
+        "it": "Entusiasmo Palico max",
+        "cht": "隨從貓幹勁最大",
+        "chs": "随从猫干劲最大",
+        "kor": "아이루 의욕 최대"
+      },
+      "help": {
+        "en": "Keep Palico enthusiasm locked at 99.",
+        "fr": "Maintient l'enthousiasme des Palicos à 99.",
+        "es": "Mantiene el entusiasmo de los Palicos en 99.",
+        "de": "Hält die Palico-Begeisterung auf 99.",
+        "it": "Mantiene l'entusiasmo dei Palico a 99.",
+        "cht": "將隨從貓幹勁維持在 99。",
+        "chs": "将随从猫干劲维持在 99。",
+        "kor": "아이루 의욕을 99로 유지합니다."
+      }
     }
   ]
 }

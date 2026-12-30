@@ -95,6 +95,7 @@ static SDL_AtomicInt live_hold_send = {1};
 // [QoL]
 static SDL_AtomicInt live_qol_always_combine;
 static SDL_AtomicInt live_qol_no_hot_cool_drinks;
+static SDL_AtomicInt live_qol_max_palico_enthusiasm;
 // [Discord]
 static SDL_AtomicInt live_discord;
 static SDL_AtomicInt live_discord_hunter;
@@ -196,6 +197,8 @@ static void publish_live(const Config *c, bool all) {
         SDL_SetAtomicInt(&live_qol_always_combine, c->qol_always_combine);
     if (all || c->qol_no_hot_cool_drinks != saved.qol_no_hot_cool_drinks)
         SDL_SetAtomicInt(&live_qol_no_hot_cool_drinks, c->qol_no_hot_cool_drinks);
+    if (all || c->qol_max_palico_enthusiasm != saved.qol_max_palico_enthusiasm)
+        SDL_SetAtomicInt(&live_qol_max_palico_enthusiasm, c->qol_max_palico_enthusiasm);
     if (all || memcmp(&c->hp, &saved.hp, sizeof c->hp)) {
         SDL_LockSpinlock(&live_hp_lock);
         live_hp = c->hp;
@@ -328,6 +331,7 @@ int config_live_village_in_hub(void) { return SDL_GetAtomicInt(&live_village); }
 int config_live_quest_hold_send(void) { return SDL_GetAtomicInt(&live_hold_send); }
 int config_live_qol_always_combine(void) { return SDL_GetAtomicInt(&live_qol_always_combine); }
 int config_live_qol_no_hot_cool_drinks(void) { return SDL_GetAtomicInt(&live_qol_no_hot_cool_drinks); }
+int config_live_qol_max_palico_enthusiasm(void) { return SDL_GetAtomicInt(&live_qol_max_palico_enthusiasm); }
 int config_live_ldn_port(void) { return SDL_GetAtomicInt(&live_ldn_port); }
 int config_live_sync_small_monsters(void) { return SDL_GetAtomicInt(&live_sync_zako); }
 int config_live_late_join(void) { return SDL_GetAtomicInt(&live_late_join); }
