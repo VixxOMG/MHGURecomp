@@ -60,6 +60,16 @@ const QolSetting qol_settings[] = {
         .restart = false,
         .category_id = 0,
     },
+    {
+        .ini_key = "GatherWholeSpot",
+        .module = "QoL",
+        .offset = offsetof(Config, qol_gather_whole_spot),
+        .get_live = config_live_qol_gather_whole_spot,
+        .name_id = QOL_TXT_S_GATHERWHOLESPOT_NAME,
+        .help_id = QOL_TXT_S_GATHERWHOLESPOT_HELP,
+        .restart = false,
+        .category_id = 0,
+    },
 };
 
 const QolCategory qol_categories[] = {
@@ -68,6 +78,6 @@ const QolCategory qol_categories[] = {
         .name_id = QOL_TXT_CAT_QOL,
         .help_id = QOL_TXT_CAT_QOL_HELP,
         .first_setting = 0,
-        .setting_count = 6,
+        .setting_count = 7,
     },
 };

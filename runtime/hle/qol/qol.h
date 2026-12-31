@@ -40,5 +40,6 @@ void max_palico_enthusiasm_init(void); // mantiene el entusiasmo de los Palicos 
 void map_options_init(void);          // AutoDisplayMap y MarkLargeMonsters (parches de una palabra)
 void map_options_apply(void);         // aplica en caliente el estado de ambos parches
 void toolless_init(void);             // NoPickaxeOrBugNet (ToolCheck/ToolBreak/ToolResolve)
+void gather_whole_spot_init(void);    // GatherWholeSpot (Gather/Add/Message/Gypceros)
 
 #endif

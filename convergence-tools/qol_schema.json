@@ -248,6 +248,36 @@
         "chs": "无需携带工具即可挖矿与捕虫。",
         "kor": "도구 없이 채광과 벌레 채집이 가능합니다."
       }
+    },
+    {
+      "ini_key": "GatherWholeSpot",
+      "module": "QoL",
+      "category": "qol",
+      "type": "bool",
+      "default": false,
+      "config_field": "qol_gather_whole_spot",
+      "live_getter": "config_live_qol_gather_whole_spot",
+      "restart": false,
+      "name": {
+        "en": "Gather Whole Spot",
+        "fr": "Récolter tout le point",
+        "es": "Recolectar punto entero",
+        "de": "Ganzen Punkt sammeln",
+        "it": "Raccogli tutto il punto",
+        "cht": "一次採集整個點",
+        "chs": "一次采集整个点",
+        "kor": "한 번에 전체 채집"
+      },
+      "help": {
+        "en": "Gather or carve all remaining times at a spot in one interaction.",
+        "fr": "Récolte ou découpe toutes les fois restantes d'un point en une seule interaction.",
+        "es": "Recolecta o corta todas las veces restantes de un punto en una sola interacción.",
+        "de": "Sammelt oder schneidet alle verbleibenden Male eines Punkts in einer Interaktion.",
+        "it": "Raccoglie o taglia tutte le volte rimaste di un punto in una sola interazione.",
+        "cht": "一次互動採集或剝取該點所有剩餘次數。",
+        "chs": "一次互动采集或剥取该点所有剩余次数。",
+        "kor": "한 번의 상호작용으로 채집점의 남은 횟수를 모두 채집하거나 절단합니다."
+      }
     }
   ]
 }

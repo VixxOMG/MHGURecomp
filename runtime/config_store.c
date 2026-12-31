@@ -99,6 +99,7 @@ static SDL_AtomicInt live_qol_max_palico_enthusiasm;
 static SDL_AtomicInt live_qol_auto_display_map;
 static SDL_AtomicInt live_qol_mark_large_monsters;
 static SDL_AtomicInt live_qol_no_pickaxe_or_bug_net;
+static SDL_AtomicInt live_qol_gather_whole_spot;
 // [Discord]
 static SDL_AtomicInt live_discord;
 static SDL_AtomicInt live_discord_hunter;
@@ -208,6 +209,8 @@ static void publish_live(const Config *c, bool all) {
         SDL_SetAtomicInt(&live_qol_mark_large_monsters, c->qol_mark_large_monsters);
     if (all || c->qol_no_pickaxe_or_bug_net != saved.qol_no_pickaxe_or_bug_net)
         SDL_SetAtomicInt(&live_qol_no_pickaxe_or_bug_net, c->qol_no_pickaxe_or_bug_net);
+    if (all || c->qol_gather_whole_spot != saved.qol_gather_whole_spot)
+        SDL_SetAtomicInt(&live_qol_gather_whole_spot, c->qol_gather_whole_spot);
     if (all || memcmp(&c->hp, &saved.hp, sizeof c->hp)) {
         SDL_LockSpinlock(&live_hp_lock);
         live_hp = c->hp;
@@ -344,6 +347,7 @@ int config_live_qol_max_palico_enthusiasm(void) { return SDL_GetAtomicInt(&live_
 int config_live_qol_auto_display_map(void) { return SDL_GetAtomicInt(&live_qol_auto_display_map); }
 int config_live_qol_mark_large_monsters(void) { return SDL_GetAtomicInt(&live_qol_mark_large_monsters); }
 int config_live_qol_no_pickaxe_or_bug_net(void) { return SDL_GetAtomicInt(&live_qol_no_pickaxe_or_bug_net); }
+int config_live_qol_gather_whole_spot(void) { return SDL_GetAtomicInt(&live_qol_gather_whole_spot); }
 int config_live_ldn_port(void) { return SDL_GetAtomicInt(&live_ldn_port); }
 int config_live_sync_small_monsters(void) { return SDL_GetAtomicInt(&live_sync_zako); }
 int config_live_late_join(void) { return SDL_GetAtomicInt(&live_late_join); }

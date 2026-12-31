@@ -164,6 +164,7 @@
     .qol_auto_display_map = 0,                                                                      \
     .qol_mark_large_monsters = 0,                                                                   \
     .qol_no_pickaxe_or_bug_net = 0,                                                                 \
+    .qol_gather_whole_spot = 0,                                                                     \
     /* [Discord] */                                                                                 \
     .discord = 1,                                                                                   \
     .discord_hunter = 1,                                                                            \
@@ -1154,6 +1155,7 @@ const ConfigSetting g_settings[] = {
     ON_OFF("QoL", "AutoDisplayMap", qol_auto_display_map, false),
     ON_OFF("QoL", "MarkLargeMonsters", qol_mark_large_monsters, false),
     ON_OFF("QoL", "NoPickaxeOrBugNet", qol_no_pickaxe_or_bug_net, false),
+    ON_OFF("QoL", "GatherWholeSpot", qol_gather_whole_spot, false),
     // (crossplay: runtime/net reads these from g_config, so a change takes effect at the next start)
     {"Multiplayer", "RyuServers", SET_TEXT, F(ldn_ryu_servers), sizeof g_config.ldn_ryu_servers, 0, 0, NULL, NULL, true, ERR_CROSSPLAY},
     {"Multiplayer", "RyuHost", SET_TEXT, F(ldn_ryu_host), sizeof g_config.ldn_ryu_host, 0, 0, NULL, NULL, true, ERR_CROSSPLAY},

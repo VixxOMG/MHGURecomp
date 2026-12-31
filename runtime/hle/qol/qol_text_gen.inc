@@ -19,6 +19,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Always show large monster markers on the map.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
         "No Pickaxe or Bug Net", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
         "Mine and catch bugs without carrying tools.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
+        "Gather Whole Spot", // QOL_TXT_S_GATHERWHOLESPOT_NAME
+        "Gather or carve all remaining times at a spot in one interaction.", // QOL_TXT_S_GATHERWHOLESPOT_HELP
     },
     { // QOL_FR
         "Options des Mods", // QOL_TXT_TITLE
@@ -39,6 +41,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Toujours afficher les marqueurs des gros monstres.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
         "Sans pioche ni filet", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
         "Minez et capturez des insectes sans outils.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
+        "Récolter tout le point", // QOL_TXT_S_GATHERWHOLESPOT_NAME
+        "Récolte ou découpe toutes les fois restantes d'un point en une seule interaction.", // QOL_TXT_S_GATHERWHOLESPOT_HELP
     },
     { // QOL_ES
         "Opciones de Mod", // QOL_TXT_TITLE
@@ -59,6 +63,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Muestra siempre los marcadores de monstruos grandes.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
         "Sin pico ni red", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
         "Mina y captura bichos sin llevar herramientas.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
+        "Recolectar punto entero", // QOL_TXT_S_GATHERWHOLESPOT_NAME
+        "Recolecta o corta todas las veces restantes de un punto en una sola interacción.", // QOL_TXT_S_GATHERWHOLESPOT_HELP
     },
     { // QOL_DE
         "Mod-Optionen", // QOL_TXT_TITLE
@@ -79,6 +85,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Zeigt immer Markierungen großer Monster an.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
         "Ohne Spitzhacke oder Kescher", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
         "Erzen und Insekten fangen ohne Werkzeuge.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
+        "Ganzen Punkt sammeln", // QOL_TXT_S_GATHERWHOLESPOT_NAME
+        "Sammelt oder schneidet alle verbleibenden Male eines Punkts in einer Interaktion.", // QOL_TXT_S_GATHERWHOLESPOT_HELP
     },
     { // QOL_IT
         "Opzioni Mod", // QOL_TXT_TITLE
@@ -99,6 +107,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Mostra sempre i segnali dei mostri grandi.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
         "Senza piccone o retino", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
         "Estrai minerali e cattura insetti senza attrezzi.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
+        "Raccogli tutto il punto", // QOL_TXT_S_GATHERWHOLESPOT_NAME
+        "Raccoglie o taglia tutte le volte rimaste di un punto in una sola interazione.", // QOL_TXT_S_GATHERWHOLESPOT_HELP
     },
     { // QOL_CHT
         "模組選項", // QOL_TXT_TITLE
@@ -119,6 +129,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "總是顯示大型魔物的地圖標記。", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
         "不用鎬子或捕蟲網", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
         "無需攜帶工具即可挖礦與捕蟲。", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
+        "一次採集整個點", // QOL_TXT_S_GATHERWHOLESPOT_NAME
+        "一次互動採集或剝取該點所有剩餘次數。", // QOL_TXT_S_GATHERWHOLESPOT_HELP
     },
     { // QOL_CHS
         "模块选项", // QOL_TXT_TITLE
@@ -139,6 +151,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "总是显示大型怪物的地图标记。", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
         "不用镐子或捕虫网", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
         "无需携带工具即可挖矿与捕虫。", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
+        "一次采集整个点", // QOL_TXT_S_GATHERWHOLESPOT_NAME
+        "一次互动采集或剥取该点所有剩余次数。", // QOL_TXT_S_GATHERWHOLESPOT_HELP
     },
     { // QOL_KOR
         "모드 옵션", // QOL_TXT_TITLE
@@ -159,5 +173,7 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "지도에 대형 몬스터 표시를 항상 보여줍니다.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
         "곡괭이/벌레망 없이", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
         "도구 없이 채광과 벌레 채집이 가능합니다.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
+        "한 번에 전체 채집", // QOL_TXT_S_GATHERWHOLESPOT_NAME
+        "한 번의 상호작용으로 채집점의 남은 횟수를 모두 채집하거나 절단합니다.", // QOL_TXT_S_GATHERWHOLESPOT_HELP
     },
 };
