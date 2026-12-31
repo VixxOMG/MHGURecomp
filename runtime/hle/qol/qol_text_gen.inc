@@ -17,6 +17,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Always show the map in the field.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
         "Mark Large Monsters", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
         "Always show large monster markers on the map.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
+        "No Pickaxe or Bug Net", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
+        "Mine and catch bugs without carrying tools.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
     },
     { // QOL_FR
         "Options des Mods", // QOL_TXT_TITLE
@@ -35,6 +37,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Toujours afficher la carte sur le terrain.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
         "Marquer les gros monstres", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
         "Toujours afficher les marqueurs des gros monstres.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
+        "Sans pioche ni filet", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
+        "Minez et capturez des insectes sans outils.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
     },
     { // QOL_ES
         "Opciones de Mod", // QOL_TXT_TITLE
@@ -53,6 +57,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Muestra el mapa siempre en el campo.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
         "Marcar monstruos grandes", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
         "Muestra siempre los marcadores de monstruos grandes.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
+        "Sin pico ni red", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
+        "Mina y captura bichos sin llevar herramientas.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
     },
     { // QOL_DE
         "Mod-Optionen", // QOL_TXT_TITLE
@@ -71,6 +77,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Zeigt die Karte im Gelände immer an.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
         "Große Monster markieren", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
         "Zeigt immer Markierungen großer Monster an.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
+        "Ohne Spitzhacke oder Kescher", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
+        "Erzen und Insekten fangen ohne Werkzeuge.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
     },
     { // QOL_IT
         "Opzioni Mod", // QOL_TXT_TITLE
@@ -89,6 +97,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "Mostra sempre la mappa sul campo.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
         "Segna i mostri grandi", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
         "Mostra sempre i segnali dei mostri grandi.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
+        "Senza piccone o retino", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
+        "Estrai minerali e cattura insetti senza attrezzi.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
     },
     { // QOL_CHT
         "模組選項", // QOL_TXT_TITLE
@@ -107,6 +117,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "在野外總是顯示地圖。", // QOL_TXT_S_AUTODISPLAYMAP_HELP
         "標記大型魔物", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
         "總是顯示大型魔物的地圖標記。", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
+        "不用鎬子或捕蟲網", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
+        "無需攜帶工具即可挖礦與捕蟲。", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
     },
     { // QOL_CHS
         "模块选项", // QOL_TXT_TITLE
@@ -125,6 +137,8 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "在野外总是显示地图。", // QOL_TXT_S_AUTODISPLAYMAP_HELP
         "标记大型怪物", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
         "总是显示大型怪物的地图标记。", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
+        "不用镐子或捕虫网", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
+        "无需携带工具即可挖矿与捕虫。", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
     },
     { // QOL_KOR
         "모드 옵션", // QOL_TXT_TITLE
@@ -143,5 +157,7 @@ static const char *const g_text[QOL_LANGS][QOL_TXT_COUNT] = {
         "필드에서 지도를 항상 표시합니다.", // QOL_TXT_S_AUTODISPLAYMAP_HELP
         "대형 몬스터 표시", // QOL_TXT_S_MARKLARGEMONSTERS_NAME
         "지도에 대형 몬스터 표시를 항상 보여줍니다.", // QOL_TXT_S_MARKLARGEMONSTERS_HELP
+        "곡괭이/벌레망 없이", // QOL_TXT_S_NOPICKAXEORBUGNET_NAME
+        "도구 없이 채광과 벌레 채집이 가능합니다.", // QOL_TXT_S_NOPICKAXEORBUGNET_HELP
     },
 };

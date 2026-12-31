@@ -218,6 +218,36 @@
         "chs": "总是显示大型怪物的地图标记。",
         "kor": "지도에 대형 몬스터 표시를 항상 보여줍니다."
       }
+    },
+    {
+      "ini_key": "NoPickaxeOrBugNet",
+      "module": "QoL",
+      "category": "qol",
+      "type": "bool",
+      "default": false,
+      "config_field": "qol_no_pickaxe_or_bug_net",
+      "live_getter": "config_live_qol_no_pickaxe_or_bug_net",
+      "restart": false,
+      "name": {
+        "en": "No Pickaxe or Bug Net",
+        "fr": "Sans pioche ni filet",
+        "es": "Sin pico ni red",
+        "de": "Ohne Spitzhacke oder Kescher",
+        "it": "Senza piccone o retino",
+        "cht": "不用鎬子或捕蟲網",
+        "chs": "不用镐子或捕虫网",
+        "kor": "곡괭이/벌레망 없이"
+      },
+      "help": {
+        "en": "Mine and catch bugs without carrying tools.",
+        "fr": "Minez et capturez des insectes sans outils.",
+        "es": "Mina y captura bichos sin llevar herramientas.",
+        "de": "Erzen und Insekten fangen ohne Werkzeuge.",
+        "it": "Estrai minerali e cattura insetti senza attrezzi.",
+        "cht": "無需攜帶工具即可挖礦與捕蟲。",
+        "chs": "无需携带工具即可挖矿与捕虫。",
+        "kor": "도구 없이 채광과 벌레 채집이 가능합니다."
+      }
     }
   ]
 }

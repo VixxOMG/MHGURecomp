@@ -470,5 +470,6 @@ void qol_init(void) {
     always_combine_init();
     max_palico_enthusiasm_init();
     map_options_init();
+    toolless_init();
     LOG("[qol] menú Mod Options instalado (con soporte de categorías)\n");
 }

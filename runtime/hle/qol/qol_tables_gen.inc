@@ -50,6 +50,16 @@ const QolSetting qol_settings[] = {
         .restart = false,
         .category_id = 0,
     },
+    {
+        .ini_key = "NoPickaxeOrBugNet",
+        .module = "QoL",
+        .offset = offsetof(Config, qol_no_pickaxe_or_bug_net),
+        .get_live = config_live_qol_no_pickaxe_or_bug_net,
+        .name_id = QOL_TXT_S_NOPICKAXEORBUGNET_NAME,
+        .help_id = QOL_TXT_S_NOPICKAXEORBUGNET_HELP,
+        .restart = false,
+        .category_id = 0,
+    },
 };
 
 const QolCategory qol_categories[] = {
@@ -58,6 +68,6 @@ const QolCategory qol_categories[] = {
         .name_id = QOL_TXT_CAT_QOL,
         .help_id = QOL_TXT_CAT_QOL_HELP,
         .first_setting = 0,
-        .setting_count = 5,
+        .setting_count = 6,
     },
 };
